@@ -16,7 +16,8 @@ ENV PYTHONUNBUFFERED=1 \
     YOLO_AUTOINSTALL=false \
     YOLO_CONFIG_DIR=/home/vericlaim/.config/Ultralytics
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN sed -i 's|http://deb.debian.org|https://cdn-aws.deb.debian.org|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update && apt-get install -y --no-install-recommends \
         libgl1 libglib2.0-0 tesseract-ocr tesseract-ocr-eng tesseract-ocr-fra \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --create-home --uid 10001 --user-group vericlaim \
