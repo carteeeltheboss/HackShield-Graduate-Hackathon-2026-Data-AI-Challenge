@@ -2,7 +2,7 @@
 
 ## A remettre
 
-- [x] Installation et lancement depuis un clone propre. [Instructions](README.md#run-vericlaim-locally) · [Verification](results/SUBMISSION_COMPLIANCE.md#clean-clone-and-publication)
+- [x] Installation et lancement depuis un clone propre. [Docker](README.md#run-vericlaim-with-docker) · [Verification](results/SUBMISSION_COMPLIANCE.md#clean-clone-and-publication)
 - [x] Prototype execute sur les quatre dossiers officiels et le dossier de demonstration. [Cas officiels et mesures](results/SUBMISSION_COMPLIANCE.md#mandatory-evaluation)
 - [x] Contrat de l'EvidenceStore et schema de decision. [EvidenceStore](contracts/evidence-store.schema.json) · [Decision](contracts/decision.schema.json)
 - [x] Decision avec preuves verifiables et franchise de 300 EUR. [Decision JSON](results/example-decision.json) · [Validateur](vericlaim/evidence.py)

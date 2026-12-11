@@ -18,9 +18,37 @@ VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le sy
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
 
+## Run VeriClaim with Docker
+
+From the repository root, with Docker running and Compose available, run:
+
+```sh
+docker compose up --build
+```
+
+Open [VeriClaim](http://localhost:8501). The single service runs on CPU with English and French OCR. The first build pulls packages, and the first successful startup downloads the public damage checkpoint. Docker retains the verified checkpoint in the `model-weights` volume across restarts and `docker compose down`. Startup verifies SHA-256 and runs an actual inference before serving requests. Download, checksum and model errors stop startup and appear in `docker compose logs vericlaim`.
+
+Choose `CLM-SYN-001` to see the covered amount, policy clauses, evidence and export controls. Choose `CLM-SYN-002` to exercise human review. Review notes are scoped to the browser session. The service uses local processing after startup and requires no account, GPU or paid API. Its published port exposes the demo without an authentication layer. Use synthetic files for the demo.
+
+The [Hugging Face model card](release/MODEL_CARD.md) declares AGPL-3.0 for the checkpoint. That license permits redistribution subject to its conditions, including applicable corresponding-source obligations. Docker fetches weights from the existing release into the local volume. The earlier audit could not independently confirm the exact VehiDE archive grant, and this repository has no repository-wide license grant. Those points remain open for republishing a bundled image or checkpoint. See the [Ultralytics license](https://www.ultralytics.com/license), [AGPL text](https://www.gnu.org/licenses/agpl-3.0.html), and [dataset audit](results/SUBMISSION_COMPLIANCE.md#dataset-provenance-and-licensing).
+
+### Docker validation
+
+Measured from a clean clone on Docker Desktop with a Linux AMD64 engine and an Intel Core i7-14700HX. Startup times run from container start to the HTTP listener and exclude image builds.
+
+| Measurement | Result |
+| --- | --- |
+| Initial build / dependency-cached rebuild | 3 min 12 s / 3.2 s |
+| Image size reported by Docker | 702 MB content / 3.12 GB local disk usage |
+| Empty-volume start / cached restart | 4.2 s / 2.2 s |
+| Checkpoint cache | 6.0 MB, checksum verified, same file on restart |
+| Automated tests | 28 portable tests passed in the Docker environment, 2 research-data tests skipped. All 30 passed in the full workspace. |
+
+The image returned HTTP 200 and a healthy status. With networking disabled, the built image processed all four official claims, detected damage on a locally mounted real vehicle photo, extracted EUR 980 from a French scanned PDF, retrieved and validated policy clauses, produced a fraud score and review route, and exported the JSON report and response letter. A separate offline run with an empty cache exited with code 1 before opening the app. Linux AMD64 is the verified platform.
+
 ## Run VeriClaim locally
 
-Use Python 3.12 from the repository root.
+For development without Docker, use Python 3.12 from the repository root.
 
 ```powershell
 py -3.12 -m pip install -r requirements.txt
