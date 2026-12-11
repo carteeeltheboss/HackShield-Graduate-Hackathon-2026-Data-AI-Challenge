@@ -27,6 +27,31 @@ One local Python pipeline records source references, checks evidence and hands t
 \end{block}
 \end{frame}
 
+\begin{frame}{From a source to a decision citation}
+\slidepurpose{Follow one actual reference across the trust boundary}{Evidence schema}
+\centering
+\begin{tikzpicture}[node distance=.65cm]
+  \node[stage,fill=blue!6,text width=2.7cm] (source) {Repair estimate\\{\scriptsize Text fixture, page 1}};
+  \node[stage,fill=VCPale,text width=3.6cm,right=of source] (record) {EvidenceStore record\\{\scriptsize\ttfamily ev-attachment-2-1}};
+  \node[result,text width=3.1cm,right=of record] (output) {Decision JSON\\\texttt{citations[]}};
+  \draw[flow] (source)--(record);
+  \draw[flow] (record)--(output);
+\end{tikzpicture}
+\medskip
+
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.49\textwidth}
+\textbf{What the record carries}\par\smallskip
+\small Source type and page reference, extracted amount (EUR 1,850), and extraction confidence.
+\column{.48\textwidth}
+\textbf{What the validator checks}\par\smallskip
+\small Citation IDs resolve, quoted policy text matches the source, and compensation follows the supported amount and deductible.
+\end{columns}
+\begin{block}{If validation fails}
+The decision is withheld and the claim stays pending for human review.
+\end{block}
+\end{frame}
+
 \begin{frame}{EUR 1,550 with a complete evidence trail}
 \slidepurpose{Explain one automated decision using the organizer fixture}{Decision}
 \begin{columns}[T,totalwidth=\textwidth]
@@ -226,30 +251,96 @@ Benchmark features include prior claims and vehicle attributes. Live triage uses
 \end{columns}
 \end{frame}
 
-\begin{frame}{Application and evaluation}
-\slidepurpose{Show deployment behavior and remaining uncertainty}{Verification}
+\begin{frame}{Docker verifies the model before opening the app}
+\slidepurpose{Show how one command starts a CPU-only service}{Deployment}
+\centering
+\texttt{docker compose up --build}\par\medskip
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[stage,fill=blue!6,text width=2.55cm,font=\scriptsize\bfseries] (build) at (0,0) {Python 3.12 slim\\CPU PyTorch\\Tesseract OCR};
+  \node[datastore,fill=blue!7,text width=2.12cm] (cache) at (3.25,0) {Named volume\\\texttt{/models}};
+  \node[stage,fill=VCPale,text width=2.35cm,font=\scriptsize\bfseries] (verify) at (6.55,0) {SHA-256 check\\CPU inference};
+  \node[result,text width=2.05cm] (serve) at (9.72,0) {Streamlit\\Port 8501};
+  \node[component,fill=white,text width=2.65cm] (hub) at (3.25,1.76) {Hugging Face\\Pinned checkpoint};
+  \node[component,fill=orange!12,text width=2.65cm] (stop) at (6.55,-1.58) {Log startup failure\\Exit before serving};
+  \draw[flow] (build)--(cache);
+  \draw[flow] (hub)--node[right,font=\scriptsize]{Cache miss or mismatch} (cache);
+  \draw[flow] (cache)--(verify);
+  \draw[flow] (verify)--node[above,font=\scriptsize]{Pass} (serve);
+  \draw[criticalflow] (verify)--node[right,font=\scriptsize]{Fail} (stop);
+\end{tikzpicture}
+\medskip
+
+\small The container bundles demo claims, contracts and schemas. A healthy startup enables photo inference and Tesseract English/French OCR.
+\end{frame}
+
+\begin{frame}{A verified restart reaches the HTTP listener in 2.2 s}
+\slidepurpose{Separate image build, service startup and claim latency}{Deployment measurements}
 \begin{columns}[T,totalwidth=\textwidth]
-\column{.5\textwidth}
-\begin{block}{What reviewers can do}
-Upload a photo and scanned PDF, inspect each specialist's evidence, follow the cited policy clauses, and save a review note. The app exports JSON and a draft letter.
-\end{block}
-\begin{block}{What was measured}
-4/4 organizer routes, 11/11 new decision types, 10/11 exact new routes, and 11/11 new citation sets.
-\end{block}
-\column{.47\textwidth}
+\column{.54\textwidth}
+\centering
+\begin{tikzpicture}[x=.81cm,y=1cm]
+  \foreach \second in {0,...,5} {
+    \draw[gray!25] (\second,0)--(\second,2.35);
+    \node[below,font=\scriptsize] at (\second,0) {\second};
+  }
+  \draw[gray] (0,0)--(5,0);
+  \fill[VCTeal] (0,.45) rectangle (2.2,1);
+  \fill[VCMuted] (0,1.48) rectangle (4.2,2.03);
+  \node[left,font=\scriptsize,align=right] at (0,.725) {Cached restart};
+  \node[left,font=\scriptsize,align=right] at (0,1.755) {Empty model\\volume};
+  \node[right,font=\scriptsize\bfseries] at (2.2,.725) {2.2 s};
+  \node[right,font=\scriptsize\bfseries] at (4.2,1.755) {4.2 s};
+  \node[below,font=\scriptsize] at (2.5,-.38) {Seconds to HTTP listener};
+\end{tikzpicture}
+\column{.42\textwidth}
+\small
 \begin{tabular}{@{}lr@{}}
 \toprule
-Prior multimodal benchmark & Runtime \\
+Clean-clone checks & Result \\
 \midrule
-Warm mean & 320 ms \\
-Warm p95 & 331 ms \\
-Cold median & 9.41 s \\
+Initial image build & 3 min 12 s \\
+Image content & 702 MB \\
+Local disk usage & 3.12 GB \\
+Portable tests & 28 passed \\
+Full local tests & 30 passed \\
 \bottomrule
 \end{tabular}
-\begin{block}{Failure to discuss}
-A one-day timestamp discrepancy caused one extra fraud review. An authoritative timezone would help resolve it.
+\medskip
+
+\footnotesize Linux AMD64 in Docker Desktop. Two tests needing local research files were skipped in Docker. The restart retained the same verified checkpoint file.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Four official claims passed. One new claim was over-escalated.}
+\slidepurpose{Show independent routing results and the failure case}{End-to-end evaluation}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.53\textwidth}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Official case & Outcome & Route \\
+\midrule
+001 & Covered & Automatic \\
+002 & Missing estimate & Human review \\
+003 & Contradictions & Fraud review \\
+004 & Excluded & Automatic \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\textbf{Independent scenarios (11)}\par\smallskip
+\begin{tikzpicture}[x=.38cm,y=.48cm,baseline]
+  \fill[VCTeal] (0,0) rectangle (11,.72);
+  \fill[VCTeal] (0,1.12) rectangle (10,1.84);
+  \fill[orange!65] (10,1.12) rectangle (11,1.84);
+  \node[anchor=west,white,font=\scriptsize\bfseries] at (.15,1.48) {10/11 exact routes};
+  \node[anchor=west,white,font=\scriptsize\bfseries] at (.15,.36) {11/11 decision types};
+\end{tikzpicture}
+\column{.44\textwidth}
+\begin{block}{One escalation needs better time evidence}
+FIELD-10 had a UTC timestamp just before midnight and an incident date without a timezone. The case needed ordinary human review.
 \end{block}
-\footnotesize Timing uses the preceding optimization checkpoint. Final vision quality was tested separately.
+\small Across both sets, \textbf{85/85} citation references resolved. The manual check found sufficient support for the decision and route in \textbf{14/15} cases.
 \end{columns}
 \end{frame}
 
@@ -271,9 +362,41 @@ A one-day timestamp discrepancy caused one extra fraud review. An authoritative 
 \href{\HuggingFaceURL}{Open the model card and checkpoints}\par\medskip
 {\tiny\url{https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge}}
 \end{columns}
+\medskip
+
+\centering\small \href{\GitHubURL/SUBMISSION.md}{Submission checklist} \quad\textbullet\quad \href{\GitHubURL/latex/RUN_OF_SHOW.md}{Seven-minute demonstration}
 \end{frame}
 
 \appendix
+\begin{frame}{Appendix · Runtime and operating cost}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.46\textwidth}
+\textbf{Warm claim latency}\par\smallskip
+\small 11 cases with real photos where applicable and generated scanned estimates. Mean \textbf{418 ms}, p95 \textbf{704 ms}.
+\smallskip
+
+At 120 W and EUR 0.25/kWh, estimated active inference electricity costs about EUR 0.0000035 per warm claim.
+\smallskip
+
+\footnotesize Electricity draw and price are assumptions. Hosting, idle power and storage are excluded.
+\column{.49\textwidth}
+\textbf{Estimated reviewer cost per incoming claim}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[width=.99\linewidth,height=3.8cm,xmin=0,xmax=100,ymin=0,ymax=.86,
+xtick={0,25,50,75,100},ytick={0,.2,.4,.6,.8},xlabel={Claims sent to review (\%)},
+tick label style={font=\scriptsize},xlabel style={font=\scriptsize},
+ymajorgrids,grid style={gray!20}]
+\addplot[thick,VCTeal] coordinates {(0,0) (100,.8)};
+\addplot[only marks,mark=*,VCTeal] coordinates {(25,.2) (50,.4)};
+\node[anchor=south east,font=\scriptsize] at (axis cs:25,.2) {EUR 0.20};
+\node[anchor=south east,font=\scriptsize] at (axis cs:50,.4) {EUR 0.40};
+\end{axis}
+\end{tikzpicture}
+
+\footnotesize Assumes two minutes per referral at EUR 24 per hour. Referral rates here are illustrative.
+\end{columns}
+\end{frame}
+
 \begin{frame}{Appendix · Dataset provenance and terms}
 \small
 \begin{tabular}{@{}p{2.35cm}p{10.7cm}@{}}
@@ -326,10 +449,11 @@ Patience / seed & 2 / 42 & 2 / 42 & 2 / 42 \\
 Component & Technology and role \\
 \midrule
 Application & Streamlit, Python 3.12, JSON Schema, Pillow, pytest and AppTest \\
+Deployment & Docker Compose, Debian slim, CPU-only PyTorch, verified model volume and HTTP health check \\
 Preparation & pandas, NumPy, Shapely, exact SHA-256 screening, local hard links, Jupyter \\
 Vision & PyTorch, CUDA, Ultralytics YOLO11n-seg, PyCOCOtools, TorchScript \\
 Local vision alternatives & ColCar with ONNX Runtime. SmolVLM-256M with Transformers on masked crops. \\
-Documents & Tesseract, pypdf, PyMuPDF. OCR mode 11 and English benchmark. RapidOCR compared on 10 pages. \\
+Documents & Tesseract English/French, pypdf, PyMuPDF. OCR mode 11, with RapidOCR compared on 10 pages. \\
 Contract retrieval & Clause chunks, BM25, concept anchors, exact excerpt and citation checks \\
 Fraud experiments & scikit-learn preprocessing, Logistic Regression, Random Forest, XGBoost, joblib \\
 Publication & GitHub team branch, Hugging Face weights, TeX Live, Beamer and TikZ \\

@@ -4,6 +4,8 @@
 
 [Compiled PDF](presentation.pdf) · [Seven-minute speaking plan](RUN_OF_SHOW.md) · [Trainer and environment settings](config/)
 
+The deck starts with the claim architecture and evidence schema. It follows the demo decision through vision, OCR, retrieval and fraud review, then shows Docker startup, clean-clone timings and measured routing results. The appendix holds the cost assumptions, dataset terms, training settings and experimental VLM results. [Docker validation](../README.md#docker-validation) · [Evaluation evidence](../results/SUBMISSION_COMPLIANCE.md)
+
 Build with TeX Live, Python and Latexmk. Run py -3.12 latex/build.py from the repository root.
 
 [Upstream template](https://github.com/carteeeltheboss/latexGeneratorFramework/blob/main/presentation_template.tex) is retained verbatim as [presentation_template.tex](presentation_template.tex). Its SHA-256 is DFD00DA4941AE11A14915EABCA2C1EE45F13CD62037B25EC3D30C0044AACD7D9. The build retains the Boadilla theme, logo positions, footer, and TikZ styles. Project slide content is in [slides.tex](slides.tex).

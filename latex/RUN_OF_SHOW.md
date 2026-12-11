@@ -2,12 +2,13 @@
 
 | Time | Presenter | What to show |
 | --- | --- | --- |
-| 0:00–0:45 | HANFAOUI Karim | Open on the architecture. Point to the boundary between specialists that see raw files and the arbiter that reads the EvidenceStore. |
-| 0:45–1:40 | KAFIF Imane | Run the organizer collision case. Open the EUR 1,850 estimate, C-01 and C-05, and the EUR 1,550 decision. |
-| 1:40–2:45 | HANFAOUI Karim | Show the data path, GPU budget and class AP chart. Explain why small scratches and dents remain difficult. |
-| 2:45–3:35 | HANFAOUI Karim | Contrast VehiDE tuning and the 373-image CarDD transfer evaluation. Point to the held-out rule and the VLM probe. |
-| 3:35–4:55 | KAFIF Imane | Open the scanned estimate and contract slides. Show fraud review on CLM-SYN-003 with its estimate date and amount evidence. |
-| 4:55–6:05 | KAFIF Imane | Save a human-review note and download the JSON and letter. Explain the one timestamp false positive. |
-| 6:05–7:00 | Both | Show the verification numbers. End on the QR codes and explain that GitHub links to the deck, commands, evaluation and weights. |
+| 0:00–0:55 | HANFAOUI Karim | Show the architecture and follow the estimate reference into the decision JSON. The arbiter starts with the EvidenceStore. |
+| 0:55–1:45 | KAFIF Imane | Assess CLM-SYN-001. Open the EUR 1,850 estimate and clauses C-01 and C-05, then show the EUR 1,550 decision. |
+| 1:45–2:55 | HANFAOUI Karim | Show the training budget and per-class AP chart. Explain the four-class CarDD test and why small dents and scratches still need human attention. |
+| 2:55–4:10 | KAFIF Imane | Show the scanned estimate and clause retrieval. Run CLM-SYN-003 and trace its review score to the timing and amount conflicts. |
+| 4:10–4:55 | KAFIF Imane | Save a review note. Show the cited evidence in the JSON report and download the letter. |
+| 4:55–5:45 | HANFAOUI Karim | Show the Docker startup diagram and the 4.2 s first start and 2.2 s restart bars. Point out the model check before HTTP starts. |
+| 5:45–6:35 | KAFIF Imane | Show the four official outcomes and 10/11 exact independent routes. Explain why the near-midnight case needs ordinary review. |
+| 6:35–7:00 | Both | End on the GitHub and Hugging Face QR codes. Invite questions on the cost assumptions, limitations or reproduction steps. |
 
-Keep the settings and technology slides ready for questions. The live demo can run the organizer fixtures without the research datasets.
+Start `docker compose up --build` before presenting so the live segment can start with the app open. The organizer fixtures run without the research datasets. Keep the cost, licensing, training and VLM appendix slides ready for questions.
