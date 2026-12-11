@@ -37,6 +37,7 @@ COPY contracts/ contracts/
 COPY data/sample-claim/ data/sample-claim/
 COPY data/synthetic-dataset/ data/synthetic-dataset/
 
+ENV YOLO_OFFLINE=true
 USER vericlaim
 EXPOSE 8501
 HEALTHCHECK --interval=5s --timeout=3s --start-period=60s --retries=3 \

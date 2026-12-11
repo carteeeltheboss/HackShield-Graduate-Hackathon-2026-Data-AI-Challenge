@@ -30,7 +30,7 @@ with st.sidebar:
         document_files = st.file_uploader("Repair estimate and supporting documents",
                                           type=["pdf", "txt", "png", "jpg", "jpeg"], accept_multiple_files=True)
         st.caption("Up to 12 attachments, 12 MB each. Use a policy ID from the organizer catalog.")
-        st.caption("The first vehicle photo loads the local vision model.")
+        st.caption("The local damage model analyzes vehicle photos.")
         with st.expander("Policy IDs"):
             st.write(", ".join(contract.policies()))
     run = st.button("Assess claim", type="primary")
