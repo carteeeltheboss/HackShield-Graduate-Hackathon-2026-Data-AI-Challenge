@@ -1,0 +1,658 @@
+{
+  "organizer": {
+    "cases": 4,
+    "correct_decisions": 4,
+    "correct_exact_routes": 4,
+    "automatic_precision": [
+      2,
+      2
+    ],
+    "review_precision": [
+      2,
+      2
+    ],
+    "review_recall": [
+      2,
+      2
+    ],
+    "review_rate": [
+      2,
+      4
+    ],
+    "risk_scores": [
+      0.08,
+      0.08,
+      0.83,
+      0.08
+    ],
+    "fraud_review": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 3,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "field": {
+    "cases": 11,
+    "correct_decisions": 11,
+    "correct_exact_routes": 10,
+    "automatic_precision": [
+      1,
+      1
+    ],
+    "review_precision": [
+      10,
+      10
+    ],
+    "review_recall": [
+      10,
+      10
+    ],
+    "review_rate": [
+      10,
+      11
+    ],
+    "risk_scores": [
+      0.08,
+      0.83,
+      0.08,
+      0.08,
+      0.43,
+      0.23,
+      0.83,
+      0.08,
+      0.83,
+      0.63,
+      0.08
+    ],
+    "fraud_review": {
+      "tp": 3,
+      "fp": 1,
+      "tn": 7,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571428571428571
+    }
+  },
+  "fraud_review_threshold": 0.6,
+  "rows": [
+    {
+      "group": "organizer",
+      "id": "CLM-SYN-001",
+      "expected_route": "automatic",
+      "route": "automatic",
+      "expected_decision": "covered",
+      "decision": "covered",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [
+        "C-01",
+        "C-05"
+      ],
+      "clause_ids": [
+        "C-01",
+        "C-05"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-attachment-2-1",
+        "ev-attachment-1",
+        "ev-contract-c-01",
+        "ev-contract-c-05"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "pdf",
+        "image",
+        "contract",
+        "contract"
+      ],
+      "valid_citations": 7
+    },
+    {
+      "group": "organizer",
+      "id": "CLM-SYN-002",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [
+        "C-03"
+      ],
+      "clause_ids": [
+        "C-03"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "image"
+      ],
+      "valid_citations": 5
+    },
+    {
+      "group": "organizer",
+      "id": "CLM-SYN-003",
+      "expected_route": "fraud_review",
+      "route": "fraud_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.83,
+      "flags": [
+        "The declared repair amount materially differs from the written estimate.",
+        "The repair estimate predates the reported incident."
+      ],
+      "expected_clause_ids": [
+        "C-01",
+        "C-04"
+      ],
+      "clause_ids": [
+        "C-01",
+        "C-04"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-01",
+        "ev-contract-c-04",
+        "ev-attachment-2-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "contract",
+        "pdf"
+      ],
+      "valid_citations": 6
+    },
+    {
+      "group": "organizer",
+      "id": "CLM-SYN-004",
+      "expected_route": "automatic",
+      "route": "automatic",
+      "expected_decision": "not_covered",
+      "decision": "not_covered",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [
+        "C-02"
+      ],
+      "clause_ids": [
+        "C-02"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-02"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract"
+      ],
+      "valid_citations": 4
+    },
+    {
+      "group": "field",
+      "id": "FIELD-01",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-03"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "image"
+      ],
+      "valid_citations": 5
+    },
+    {
+      "group": "field",
+      "id": "FIELD-02",
+      "expected_route": "fraud_review",
+      "route": "fraud_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.83,
+      "flags": [
+        "The declared repair amount materially differs from the written estimate.",
+        "The repair estimate predates the reported incident."
+      ],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-01",
+        "C-04"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-01",
+        "ev-contract-c-04",
+        "ev-attachment-1",
+        "ev-attachment-2-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "contract",
+        "image",
+        "pdf"
+      ],
+      "valid_citations": 7
+    },
+    {
+      "group": "field",
+      "id": "FIELD-03",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-03"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "image"
+      ],
+      "valid_citations": 5
+    },
+    {
+      "group": "field",
+      "id": "FIELD-04",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-03"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-attachment-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "image"
+      ],
+      "valid_citations": 4
+    },
+    {
+      "group": "field",
+      "id": "FIELD-05",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.43,
+      "flags": [
+        "Submitted repair estimates contain materially different totals."
+      ],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-03"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1",
+        "ev-attachment-3-1",
+        "ev-attachment-2-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "image",
+        "pdf",
+        "pdf"
+      ],
+      "valid_citations": 7
+    },
+    {
+      "group": "field",
+      "id": "FIELD-06",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.23,
+      "flags": [
+        "Two attachments contain exactly the same bytes."
+      ],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-03"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1",
+        "ev-attachment-2-1",
+        "ev-attachment-3-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "image",
+        "pdf",
+        "pdf"
+      ],
+      "valid_citations": 7
+    },
+    {
+      "group": "field",
+      "id": "FIELD-07",
+      "expected_route": "fraud_review",
+      "route": "fraud_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.83,
+      "flags": [
+        "The incident date is outside the verified policy period.",
+        "The declared repair amount materially differs from the written estimate."
+      ],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-04"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-04",
+        "ev-policy",
+        "ev-attachment-1",
+        "ev-attachment-2-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "image",
+        "pdf"
+      ],
+      "valid_citations": 6
+    },
+    {
+      "group": "field",
+      "id": "FIELD-08",
+      "expected_route": "automatic",
+      "route": "automatic",
+      "expected_decision": "not_covered",
+      "decision": "not_covered",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-02"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-02"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract"
+      ],
+      "valid_citations": 4
+    },
+    {
+      "group": "field",
+      "id": "FIELD-09",
+      "expected_route": "fraud_review",
+      "route": "fraud_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.83,
+      "flags": [
+        "The declared repair amount materially differs from the written estimate.",
+        "The form and a supporting document identify different vehicles."
+      ],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-01",
+        "C-04"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-01",
+        "ev-contract-c-04",
+        "ev-attachment-1",
+        "ev-attachment-2-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "contract",
+        "image",
+        "pdf"
+      ],
+      "valid_citations": 7
+    },
+    {
+      "group": "field",
+      "id": "FIELD-10",
+      "expected_route": "human_review",
+      "route": "fraud_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.63,
+      "flags": [
+        "The claim was declared before the incident date."
+      ],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-01",
+        "C-04"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-01",
+        "ev-contract-c-04",
+        "ev-attachment-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "contract",
+        "image"
+      ],
+      "valid_citations": 6
+    },
+    {
+      "group": "field",
+      "id": "FIELD-11",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "expected_decision": "undetermined",
+      "decision": "undetermined",
+      "score": 0.08,
+      "flags": [],
+      "expected_clause_ids": [],
+      "clause_ids": [
+        "C-03"
+      ],
+      "citation_ids": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1"
+      ],
+      "citation_sources": [
+        "form",
+        "form",
+        "contract",
+        "contract",
+        "image"
+      ],
+      "valid_citations": 5
+    }
+  ],
+  "fixture_latency": {
+    "mean_ms": 3.6617499999920256,
+    "p95_ms": 4.34466000087923
+  },
+  "field_latency": {
+    "mean_ms": 417.94427272725443,
+    "p95_ms": 704.4470999999248
+  },
+  "attachment_and_extraction_counts": {
+    "photo_requests": 13,
+    "photo_errors": 0,
+    "document_requests": 14,
+    "document_errors": 0,
+    "scan_fields": 50,
+    "scan_fields_exact": 50
+  },
+  "text_extraction": {
+    "fields_expected": 5,
+    "exact_matches": 5
+  },
+  "normal_schema_errors": 0,
+  "normal_regenerations": 0,
+  "perturbations": {
+    "missing_image": {
+      "route": "human_review",
+      "errors": [],
+      "issues": [
+        "The available photo evidence did not establish visible damage."
+      ]
+    },
+    "missing_document": {
+      "route": "human_review",
+      "errors": [],
+      "issues": [
+        "A readable repair estimate with a total is missing."
+      ]
+    },
+    "corrupt_document": {
+      "route": "human_review",
+      "errors": [
+        "extraction_failed"
+      ],
+      "issues": [
+        "A readable repair estimate with a total is missing.",
+        "One or more attachments are missing, unreadable or did not yield claim fields."
+      ]
+    },
+    "corrupt_image": {
+      "route": "human_review",
+      "errors": [
+        "low_quality"
+      ],
+      "issues": [
+        "The available photo evidence did not establish visible damage.",
+        "One or more attachments are missing, unreadable or did not yield claim fields."
+      ]
+    },
+    "missing_model": {
+      "route": "human_review",
+      "errors": [
+        "extraction_failed"
+      ],
+      "issues": [
+        "The available photo evidence did not establish visible damage.",
+        "One or more attachments are missing, unreadable or did not yield claim fields."
+      ]
+    },
+    "invalid_schema": {
+      "rejected": true,
+      "errors": [
+        "citation_invalid"
+      ],
+      "review_status": "pending",
+      "arbiter_calls": 1,
+      "regenerations": 0
+    },
+    "invalid_citation": {
+      "rejected": true,
+      "errors": [
+        "citation_invalid"
+      ],
+      "review_status": "pending",
+      "arbiter_calls": 1,
+      "regenerations": 0
+    }
+  }
+}

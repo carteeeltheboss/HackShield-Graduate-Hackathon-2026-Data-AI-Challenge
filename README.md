@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | The sample collision yields **EUR 1,550** after the deductible. | Every decision cites existing evidence IDs and exact clause excerpts. | The final checkpoint reaches **0.206 mask AP50** on VehiDE and **0.410** on the four mapped CarDD classes. |
 
-Start with the [architecture](ARCHITECTURE.md), the [seven-minute demo](latex/RUN_OF_SHOW.md), or the [model card](release/MODEL_CARD.md).
+Start with the [submission checklist](SUBMISSION.md), the [architecture](ARCHITECTURE.md), the [seven-minute demo](latex/RUN_OF_SHOW.md), or the [model card](release/MODEL_CARD.md).
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 
@@ -57,7 +57,7 @@ py -3.12 -m vericlaim.train_vision --epochs 3 --minutes 4.5 --batch 8
 py -3.12 -c "from ultralytics import YOLO; YOLO('artifacts/vision/best.pt').export(format='torchscript', imgsz=416, device='cpu')"
 py -3.12 -m vericlaim.evaluate
 jupyter nbconvert --to notebook --execute --inplace notebooks/04_evaluation.ipynb
-py -3.12 -m pytest -q
+py -3.12 -m pytest -q tests
 ```
 
 Run preprocessing on the same volume as the source images to use hard links. Its outputs are in `data/processed/`. The vision run selects CUDA when available. `--minutes` sets the training budget, and Ultralytics adapts the initial `--epochs` schedule to that budget. Final evaluation runs after training. Use `--evaluate-only` to reuse the existing checkpoint, and use `--device cpu --train-images 300` for a shorter CPU experiment. The app falls back to `artifacts/vision/best.pt` when a refined checkpoint has yet to be promoted. It routes unreadable photos or unavailable checkpoints to review. `VERICLAIM_VISION_MODEL` and `VERICLAIM_VISION_DEVICE` override the model path and device.
@@ -74,7 +74,7 @@ py -3.12 -m vericlaim.benchmark_ocr --limit 10 --rapid --output results/ocr-alte
 Copy-Item artifacts/vision-refined/best.pt artifacts/vision/deployed.pt
 py -3.12 -m vericlaim.validate_workflows --checkpoint artifacts/vision/deployed.pt --label after
 py -3.12 -m vericlaim.evaluate
-py -3.12 -m pytest -q
+py -3.12 -m pytest -q tests
 ```
 
 The expanded retrieval benchmark uses [fixed questions](tests/fixtures/retrieval_questions.json), including out-of-scope queries. The multimodal latency runner uses existing VehiDE and CarDD test photos with generated, scanned PDF claims. Run GPU comparisons sequentially for comparable latency. Set `VERICLAIM_VISION_DEVICE=cpu` for the workflow runner on a CPU-only machine.
@@ -87,13 +87,15 @@ The local optimization artifacts include `artifacts/optimization/baseline-source
 py -3.12 -m vericlaim.train_vision --focus-small --weights artifacts/vision-refined/best.pt --output-dir artifacts/vision-final-candidate --epochs 12 --minutes 6 --train-images 1250 --train-size 608 --eval-size 416 --batch 8
 py -3.12 -m vericlaim.final_vision_eval
 py -3.12 -m vericlaim.final_claim_evaluation
-py -3.12 -m pytest -q
+py -3.12 -m pytest -q tests
 py -3.12 latex/build.py
 ```
 
 The CarDD transfer evaluation and real-photo integration test require the local research datasets. The scanned-document test requires Tesseract. Public notebooks retain aggregate outputs. Run their image cells locally to regenerate licensed dataset previews. Load operator-supplied model files only from a trusted release, and compare the published [checksums](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/resolve/main/SHA256SUMS.txt).
 
 See the [evaluation report and demo plan](results/REPORT.md), [architecture](ARCHITECTURE.md#local-implementation) and [dataset notes](data/README.md). The selected fraud pipelines are saved in `artifacts/fraud/`; the application scores structured evidence because the training features are unavailable at claim intake. The organizer’s EvidenceStore schema remains authoritative. The [decision schema](contracts/decision.schema.json) adopts the organizer’s example fields and adds `clause_ids` so decision citations can all resolve to EvidenceStore IDs.
+
+The [submission compliance report](results/SUBMISSION_COMPLIANCE.md) documents fresh-clone verification, mandatory metrics, cost assumptions and dataset terms. Run `py -3.12 -m vericlaim.submission_check` with the local research assets to reproduce the expanded evaluation without training.
 
 ## Demarrage rapide
 
