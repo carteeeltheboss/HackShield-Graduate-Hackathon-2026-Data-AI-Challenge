@@ -62,7 +62,7 @@ def main():
 
     from streamlit.web.cli import main as streamlit
 
-    logger.info("CPU damage model ready; starting VeriClaim on port 8501")
+    logger.info("CPU damage model ready; starting VeriClaim at http://localhost:8501")
     streamlit(["run", "app.py"])
     return 0
 
