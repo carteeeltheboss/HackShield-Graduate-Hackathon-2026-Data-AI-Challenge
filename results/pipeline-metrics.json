@@ -1,0 +1,278 @@
+{
+  "decisions": {
+    "cases": [
+      {
+        "claim_id": "CLM-DEMO-001",
+        "decision": "undetermined",
+        "route": "human_review",
+        "clause_ids": [
+          "C-03"
+        ],
+        "risk": "unknown",
+        "score": 0.08,
+        "eligible_amount_eur": null,
+        "expected": null,
+        "required_clauses_present": null,
+        "citation_count": 3
+      },
+      {
+        "claim_id": "CLM-SYN-001",
+        "decision": "covered",
+        "route": "automatic",
+        "clause_ids": [
+          "C-01",
+          "C-05"
+        ],
+        "risk": "low",
+        "score": 0.08,
+        "eligible_amount_eur": 1550.0,
+        "expected": {
+          "claim_id": "CLM-SYN-001",
+          "coverage_decision": "covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-01",
+            "C-05"
+          ]
+        },
+        "required_clauses_present": true,
+        "citation_count": 7
+      },
+      {
+        "claim_id": "CLM-SYN-002",
+        "decision": "undetermined",
+        "route": "human_review",
+        "clause_ids": [
+          "C-03"
+        ],
+        "risk": "unknown",
+        "score": 0.08,
+        "eligible_amount_eur": null,
+        "expected": {
+          "claim_id": "CLM-SYN-002",
+          "coverage_decision": "undetermined",
+          "route": "human_review",
+          "fraud_risk": "unknown",
+          "required_citations": [
+            "C-03"
+          ]
+        },
+        "required_clauses_present": true,
+        "citation_count": 5
+      },
+      {
+        "claim_id": "CLM-SYN-003",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "clause_ids": [
+          "C-01",
+          "C-04"
+        ],
+        "risk": "high",
+        "score": 0.83,
+        "eligible_amount_eur": null,
+        "expected": {
+          "claim_id": "CLM-SYN-003",
+          "coverage_decision": "undetermined",
+          "route": "fraud_review",
+          "fraud_risk": "high",
+          "required_citations": [
+            "C-01",
+            "C-04"
+          ]
+        },
+        "required_clauses_present": true,
+        "citation_count": 6
+      },
+      {
+        "claim_id": "CLM-SYN-004",
+        "decision": "not_covered",
+        "route": "automatic",
+        "clause_ids": [
+          "C-02"
+        ],
+        "risk": "low",
+        "score": 0.08,
+        "eligible_amount_eur": null,
+        "expected": {
+          "claim_id": "CLM-SYN-004",
+          "coverage_decision": "not_covered",
+          "route": "automatic",
+          "fraud_risk": "low",
+          "required_citations": [
+            "C-02"
+          ]
+        },
+        "required_clauses_present": true,
+        "citation_count": 4
+      }
+    ],
+    "decision_passes": 4,
+    "route_passes": 4,
+    "risk_passes": 4,
+    "clause_passes": 4,
+    "contract_and_citation_validation_passes": 5,
+    "fixture_count": 4,
+    "human_review_count": 2,
+    "pipeline_errors_during_timing": {},
+    "timing_repetitions_per_case": 25,
+    "stage_timing": {
+      "ingestion": {
+        "mean_ms": 0.048241599870380014,
+        "p95_ms": 0.06559999892488122
+      },
+      "vision": {
+        "mean_ms": 0.10979700015013805,
+        "p95_ms": 0.20446500129764897
+      },
+      "documents": {
+        "mean_ms": 0.05127000007632887,
+        "p95_ms": 0.06621500197070418
+      },
+      "retrieval": {
+        "mean_ms": 0.04858320002676919,
+        "p95_ms": 0.06613999939872883
+      },
+      "fraud_and_audit": {
+        "mean_ms": 0.015728000027593225,
+        "p95_ms": 0.020979999681003392
+      },
+      "decision": {
+        "mean_ms": 1.3997152000083588,
+        "p95_ms": 1.586700000189012
+      },
+      "total": {
+        "mean_ms": 1.6438816000299994,
+        "p95_ms": 1.9466400000965223
+      }
+    }
+  },
+  "retrieval": {
+    "queries": [
+      {
+        "query": "Which section covers collision damage inside the policy dates?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01",
+          "C-02"
+        ],
+        "latency_ms": 0.07230000119307078,
+        "exact_excerpts": true
+      },
+      {
+        "query": "Is an impact insured while the policy is active?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01",
+          "C-02"
+        ],
+        "latency_ms": 0.032100000680657104,
+        "exact_excerpts": true
+      },
+      {
+        "query": "Can an engine breakdown without a crash be covered?",
+        "expected": "C-02",
+        "ranked": [
+          "C-02",
+          "C-01"
+        ],
+        "latency_ms": 0.03239999932702631,
+        "exact_excerpts": true
+      },
+      {
+        "query": "Which clause explains mechanical exclusions?",
+        "expected": "C-02",
+        "ranked": [
+          "C-02"
+        ],
+        "latency_ms": 0.02640000093379058,
+        "exact_excerpts": true
+      },
+      {
+        "query": "What documentation is needed when a claimant's evidence is missing?",
+        "expected": "C-03",
+        "ranked": [
+          "C-03"
+        ],
+        "latency_ms": 0.03599999763537198,
+        "exact_excerpts": true
+      },
+      {
+        "query": "Do absent receipts require a review?",
+        "expected": "C-03",
+        "ranked": [
+          "C-03",
+          "C-04"
+        ],
+        "latency_ms": 0.025099998310906813,
+        "exact_excerpts": true
+      },
+      {
+        "query": "What happens when claim facts disagree with the quote?",
+        "expected": "C-04",
+        "ranked": [
+          "C-04",
+          "C-05"
+        ],
+        "latency_ms": 0.029900002118665725,
+        "exact_excerpts": true
+      },
+      {
+        "query": "When do material contradictions require fraud review?",
+        "expected": "C-04",
+        "ranked": [
+          "C-04",
+          "C-03"
+        ],
+        "latency_ms": 0.028100002964492887,
+        "exact_excerpts": true
+      },
+      {
+        "query": "How is the deductible subtracted from the eligible repair amount?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05"
+        ],
+        "latency_ms": 0.03020000076503493,
+        "exact_excerpts": true
+      },
+      {
+        "query": "Which excess reduces the payout?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05"
+        ],
+        "latency_ms": 0.02040000254055485,
+        "exact_excerpts": true
+      }
+    ],
+    "top1": 1.0,
+    "top3": 1.0,
+    "exact_excerpt_passes": 10,
+    "mean_ms": 0.033290000646957196,
+    "p95_ms": 0.05596499959210628
+  },
+  "estimate_extraction": {
+    "fields_expected": 5,
+    "exact_matches": 5
+  },
+  "ocr": {
+    "pages": 50,
+    "true_words": 8510,
+    "predicted_words": 7715,
+    "matched": 5066,
+    "precision": 0.6566429034348671,
+    "recall": 0.5952996474735606,
+    "f1": 0.6244684129429893,
+    "mean_ms": 327.4065539995354,
+    "p95_ms": 536.3387400002466,
+    "match": "equal normalized token, predicted center inside reference word box, one match per reference"
+  },
+  "host": {
+    "ram_gib": 31.71,
+    "disk_free_gib": 123.81,
+    "logical_cpus": 28,
+    "evaluation_rss_mib": 137.1
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "experiment": "oracle",
+  "selected": "random_forest",
+  "metrics": {
+    "prevalence_baseline": {
+      "threshold": 0.5,
+      "fit_seconds": 0.23352589999922202,
+      "validation_pr_auc_ap": 0.05794032723772859,
+      "pr_auc_ap": 0.05216752387950037,
+      "roc_auc": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": [
+        [
+          3870,
+          0
+        ],
+        [
+          213,
+          0
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "threshold": 0.23201904811625754,
+      "fit_seconds": 0.1556804000028933,
+      "validation_pr_auc_ap": 0.07004489902549807,
+      "pr_auc_ap": 0.08444921324639446,
+      "roc_auc": 0.6485678931469957,
+      "precision": 0.07276688453159041,
+      "recall": 0.784037558685446,
+      "f1": 0.1331738437001595,
+      "confusion": [
+        [
+          1742,
+          2128
+        ],
+        [
+          46,
+          167
+        ]
+      ]
+    },
+    "random_forest": {
+      "threshold": 0.2586627760966765,
+      "fit_seconds": 0.5286237000000256,
+      "validation_pr_auc_ap": 0.07630106776354947,
+      "pr_auc_ap": 0.09158859737357558,
+      "roc_auc": 0.6695581759289588,
+      "precision": 0.07708779443254818,
+      "recall": 0.676056338028169,
+      "f1": 0.138395002402691,
+      "confusion": [
+        [
+          2146,
+          1724
+        ],
+        [
+          69,
+          144
+        ]
+      ]
+    },
+    "xgboost": {
+      "threshold": 0.2169918417930603,
+      "fit_seconds": 0.2877728000021307,
+      "validation_pr_auc_ap": 0.07219078435918219,
+      "pr_auc_ap": 0.0882372805776977,
+      "roc_auc": 0.6453597554318158,
+      "precision": 0.07123775601068566,
+      "recall": 0.7511737089201878,
+      "f1": 0.13013420089467262,
+      "confusion": [
+        [
+          1784,
+          2086
+        ],
+        [
+          53,
+          160
+        ]
+      ]
+    }
+  },
+  "test_rows": 4083,
+  "test_positives": 213,
+  "features": [
+    "Month",
+    "WeekOfMonth",
+    "DayOfWeek",
+    "Make",
+    "AccidentArea",
+    "Age",
+    "BasePolicy",
+    "VehicleCategory",
+    "VehiclePrice",
+    "Deductible",
+    "Days_Policy_Accident",
+    "PastNumberOfClaims",
+    "AgeOfVehicle"
+  ],
+  "permutation_ap_drop": {
+    "BasePolicy": 0.01816193923949728,
+    "Month": 0.01757129022372724,
+    "VehicleCategory": 0.008066561649472313,
+    "Make": 0.002191476770870164,
+    "Deductible": 0.002181003617741789,
+    "PastNumberOfClaims": 0.0016807157694325413,
+    "WeekOfMonth": 0.0002870808738054294,
+    "AccidentArea": 0.00021379179873615498,
+    "Days_Policy_Accident": 1.2435999189010921e-05,
+    "DayOfWeek": -2.933720035881021e-05,
+    "Age": -0.0007111006363414406,
+    "VehiclePrice": -0.00199636584638533,
+    "AgeOfVehicle": -0.00971208926418076
+  },
+  "example_score": 0.8887551464375414,
+  "score_change_toward_training_typical": {
+    "BasePolicy": 0.268590543635047,
+    "VehiclePrice": 0.17415508539409863,
+    "AgeOfVehicle": 0.15481879672824472,
+    "Age": 0.14393721789353242,
+    "WeekOfMonth": 0.07305466786220383,
+    "Make": 0.07124113360935325
+  },
+  "review_rate": 0.45750673524369334,
+  "compatible_with_vericlaim": false,
+  "cache_key": "696c9328687be3be693d4a75dd5f367c5718057d9728c157a3cae4f5f1693402"
+}

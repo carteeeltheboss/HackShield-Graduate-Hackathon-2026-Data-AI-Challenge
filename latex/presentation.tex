@@ -1,0 +1,272 @@
+% ============================================================================
+% EMSI AGENTIC PRESENTATION TEMPLATE
+% ----------------------------------------------------------------------------
+% PURPOSE
+%   This file is a reusable visual model for school projects, internships,
+%   final-year projects, research presentations and technical demonstrations.
+%
+% AI CONTRACT
+%   - Preserve the design system, EMSI identity, layout helpers and TikZ styles.
+%   - Replace all placeholder content with project facts from the supplied YAML.
+%   - Remove irrelevant modules rather than leaving empty slides.
+%   - Keep partner/company branding conditional.
+%   - Prefer diagrams where they explain better than text.
+% ============================================================================
+
+\documentclass[aspectratio=169]{beamer}
+
+% ----------------------------------------------------------------------------
+% 1. COMPATIBLE ENGINE AND PACKAGES -- normally preserve
+% ----------------------------------------------------------------------------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  \setsansfont{Latin Modern Sans}
+\fi
+
+\usepackage{textpos}
+\usepackage{graphicx}
+\graphicspath{{./}{assets/}{assets/logos/}{assets/images/}{assets/user/}}
+\usepackage{wrapfig}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,fit,matrix,positioning,shapes.geometric,shapes.symbols}
+\usepackage{amsmath,amssymb}
+\usepackage[framemethod=TikZ]{mdframed}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{pgfgantt}
+\usepackage{pgf-umlsd}
+\usepackage{listings}
+\usepackage{adjustbox}
+\usepackage{xparse}
+\hfuzz=3pt
+
+\usetheme{Boadilla}
+\usecolortheme{default}
+\setbeamercolor{structure}{fg=blue!65!black}
+\setbeamercolor{alerted text}{fg=red!75!black}
+\setbeamercolor{block title}{bg=blue!12,fg=black}
+\setbeamercolor{block body}{bg=blue!3,fg=black}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{navigation symbols}{}
+
+% ----------------------------------------------------------------------------
+% 2. PERMANENT VISUAL SYSTEM -- preserve and reuse
+% ----------------------------------------------------------------------------
+\tikzset{
+  actor/.style={draw, ellipse, minimum height=1.5em, minimum width=3em, align=center},
+  usecase/.style={draw, ellipse, minimum height=2.5em, minimum width=3.2cm, align=center},
+  stage/.style={draw, thick, rounded corners=4pt, minimum width=2.5cm,
+                minimum height=1.25cm, inner sep=5pt, align=center, font=\small\bfseries},
+  component/.style={draw, rounded corners=3pt, minimum width=2.15cm,
+                    minimum height=0.9cm, align=center, font=\scriptsize},
+  datastore/.style={draw, cylinder, shape border rotate=90, aspect=0.28,
+                    minimum width=1.9cm, minimum height=1.05cm, align=center, font=\scriptsize},
+  boundary/.style={draw, dashed, rounded corners=5pt, inner sep=9pt},
+  flow/.style={-{Latex[length=2.5mm]}, thick, draw=gray!75!black},
+  criticalflow/.style={-{Latex[length=2.8mm]}, very thick, draw=red!75!black},
+  note/.style={font=\tiny, text=gray!80!black, align=center},
+  decision/.style={draw, diamond, aspect=2.2, align=center, font=\scriptsize},
+  result/.style={draw, rounded corners=5pt, fill=green!12, minimum width=2.3cm,
+                 minimum height=1cm, align=center, font=\scriptsize\bfseries}
+}
+
+% PERT node: ID/style/position/title/earliest/latest
+\newcommand{\pertnode}[6]{%
+  \node[draw, thick, minimum width=2cm, minimum height=1.15cm,
+        fill=white, inner sep=0pt, outer sep=2pt, #2] (#1) at #3 {};%
+  \node[font=\scriptsize\bfseries, anchor=center]
+        at ([yshift=0.18cm]#1.center) {#4};%
+  \draw[thick] ([yshift=-0.08cm]#1.west) -- ([yshift=-0.08cm]#1.east);%
+  \draw[thick] ([yshift=-0.08cm]#1.center) -- (#1.south);%
+  \node[font=\tiny, anchor=center]
+        at ([xshift=-0.5cm, yshift=-0.36cm]#1.center) {#5};%
+  \node[font=\tiny, anchor=center]
+        at ([xshift=0.5cm, yshift=-0.36cm]#1.center) {#6};%
+}
+
+% Small explanation strip retained from the reference presentation.
+\newcommand{\slidepurpose}[2]{%
+  \vspace*{-0.23cm}
+  \begin{center}
+  {\tiny
+  \setlength{\fboxsep}{3pt}%
+  \setlength{\fboxrule}{0.6pt}%
+  \fcolorbox{black!55}{gray!10}{%
+  \parbox{\dimexpr0.97\linewidth-2\fboxsep-2\fboxrule\relax}{\raggedright
+  \textbf{Role:} #1 \hfill \textbf{Project Stage:} #2}}}
+  \end{center}
+  \vspace{0.03cm}
+}
+
+\newcommand{\defitem}[2]{\textbf{#1}: #2\par\vspace{0.32em}}
+
+% Safe image placeholder: the deck still compiles when an optional asset is absent.
+\newcommand{\placeholdergraphic}[2][0.62\textheight]{%
+  \fbox{\begin{minipage}[c][#1][c]{0.88\linewidth}
+  \centering\small\textbf{Asset placeholder}\\[0.25cm]
+  \texttt{#2}
+  \end{minipage}}
+}
+
+% Figure helper with graceful fallback.
+\newcommand{\solutionfigure}[2]{%
+  \begin{center}
+  \begin{minipage}[c][0.67\textheight][c]{\linewidth}
+  \centering
+  \IfFileExists{#1}{%
+    \includegraphics[width=0.98\linewidth,height=0.61\textheight,keepaspectratio]{#1}%
+  }{\placeholdergraphic[0.51\textheight]{#1}}
+  \end{minipage}
+  \vspace{0.06cm}
+  {\captionsetup{type=figure,font=tiny,justification=centering}
+  \captionof{figure}{#2}%
+  \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}{#2}}%
+  \recordfigureentry{#2}}
+  \end{center}
+}
+
+% TikZ figure helper retained from the reference presentation.
+\newcommand{\tikzsolutionfigure}[2]{%
+  \begin{center}
+  \begin{minipage}[c][0.64\textheight][c]{\linewidth}
+  \centering
+  \begin{adjustbox}{max width=0.96\linewidth, max height=0.62\textheight}
+  #1
+  \end{adjustbox}
+  \end{minipage}
+  \vspace{0.06cm}
+  {\captionsetup{type=figure,font=tiny,justification=centering}
+  \captionof{figure}{#2}%
+  \addcontentsline{lof}{figure}{\protect\numberline{\thefigure}{#2}}%
+  \recordfigureentry{#2}}
+  \end{center}
+}
+
+% Dynamic figure list retained from the reference presentation.
+\renewcommand{\listfigurename}{List of Figures}
+\makeatletter
+\@ifundefined{tf@lof}{\newwrite\tf@lof}{}
+\immediate\openout\tf@lof=\jobname.lof\relax
+\newcommand{\storedfigurelist}{}
+\newcommand{\figurelistentry}[3]{%
+  \g@addto@macro\storedfigurelist{\noindent \textbf{Figure #1.} #2 \dotfill #3\par}%
+}
+\newcommand{\recordfigureentry}[1]{%
+  \protected@write\@auxout{}{\string\figurelistentry{\thefigure}{#1}{\thepage}}%
+}
+\newcommand{\dynamiclistoffigures}{%
+  \begingroup
+  \parindent=0pt
+  \parskip=0.35em
+  \footnotesize
+  \ifx\storedfigurelist\@empty
+    \textit{No figures listed yet.}%
+  \else
+    \storedfigurelist
+  \fi
+  \endgroup
+}
+\makeatother
+
+% ----------------------------------------------------------------------------
+% 3. PRESENTATION VARIABLES -- AI replaces these values
+% ----------------------------------------------------------------------------
+\newcommand{\PresentationTitle}{VeriClaim}
+\newcommand{\PresentationShortTitle}{VeriClaim}
+\newcommand{\PresentationSubtitle}{An evidence trail for every claim decision}
+\newcommand{\PresenterNames}{HANFAOUI Karim \and KAFIF Imane}
+\newcommand{\AcademicSupervisor}{}
+\newcommand{\PresenterEmail}{}
+\newcommand{\Programme}{HackShield Graduate Hackathon}
+\newcommand{\AcademicYear}{2026}
+\newcommand{\PresentationDate}{2026}
+\newcommand{\PresentationLocation}{HackShield Data \& AI Challenge}
+\newcommand{\InstitutionName}{EMSI}
+\newcommand{\SchoolLogoPath}{assets/logos/emsi-logo.png}
+
+% Partner/company branding is optional.
+\newif\ifhaspartner
+\haspartnertrue
+\newcommand{\PartnerName}{AXA Global Business Services}
+\newcommand{\PartnerDepartment}{}
+\newcommand{\PartnerSupervisor}{}
+\newcommand{\PartnerLogoPath}{assets/logos/partner-logo.png}
+
+% Change \haspartnerfalse to \haspartnertrue only when organisation.enabled=true.
+
+\title[\PresentationShortTitle]{\PresentationTitle}
+\subtitle{\PresentationSubtitle}
+\author[\PresenterNames]{\PresenterNames\inst{1}}
+\institute[EMSI]{%
+  \inst{1}\InstitutionName, \Programme\\
+  \ifhaspartner
+    \textbf{Organisation:} \PartnerName{} -- \PartnerDepartment\\
+    \textbf{Organisation Supervisor:} \PartnerSupervisor\\
+  \fi
+  \textbf{Academic Supervisor:} \AcademicSupervisor\\
+  \PresenterEmail
+}
+\date[\AcademicYear]{\PresentationLocation, \PresentationDate}
+
+% EMSI remains in a fixed position. The partner logo is conditional.
+\titlegraphic{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,xshift=-0.45cm,yshift=-0.35cm] at (current page.north east) {%
+      \IfFileExists{\SchoolLogoPath}{%
+        \includegraphics[height=0.72cm]{\SchoolLogoPath}%
+      }{%
+        \fbox{\scriptsize\bfseries EMSI}%
+      }%
+    };
+    \ifhaspartner
+      \node[anchor=north west,xshift=0.45cm,yshift=-0.35cm] at (current page.north west) {%
+        \IfFileExists{\PartnerLogoPath}{%
+          \includegraphics[height=0.95cm,width=2.6cm,keepaspectratio]{\PartnerLogoPath}%
+        }{%
+          \fbox{\scriptsize Partner Logo}%
+        }%
+      };
+    \fi
+  \end{tikzpicture}%
+}
+
+\AtBeginSection[]{%
+  \begin{frame}
+    \frametitle{Table of Contents}
+    \small
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+% ----------------------------------------------------------------------------
+% 4. SLIDE MODULE CATALOGUE
+% ----------------------------------------------------------------------------
+% AI MODULE RULES
+%   Keep only the slides that support the supplied project and duration.
+%   Reorder modules to fit the selected presentation archetype.
+%   Replace all [PLACEHOLDER] text. Never leave explanatory AI comments in the
+%   audience-facing deck.
+% ----------------------------------------------------------------------------
+
+
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{VCNavy}{HTML}{103A59}
+\definecolor{VCTeal}{HTML}{17766E}
+\definecolor{VCPale}{HTML}{EAF4F4}
+\definecolor{VCMuted}{HTML}{536B7C}
+\institute[EMSI]{\inst{1}HackShield Graduate Hackathon 2026\\Data \& AI Challenge}
+\date[2026]{2026}
+\newcommand{\GitHubURL}{https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/team-vericlaim}
+\newcommand{\HuggingFaceURL}{https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation}
+\begin{document}
+\input{slides.tex}
+\end{document}

@@ -1,0 +1,311 @@
+{
+  "routes_matched": 10,
+  "decisions_matched": 11,
+  "cases": 11,
+  "valid_citation_sets": 11,
+  "fraud_review_confusion": {
+    "true_negative": 7,
+    "true_positive": 3,
+    "false_positive": 1
+  },
+  "rows": [
+    {
+      "claim_id": "FIELD-01",
+      "scenario": "Recent low-speed impact with matching garage estimate",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.08,
+      "errors": [],
+      "factors": [],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1"
+      ],
+      "clauses": [
+        "C-03"
+      ],
+      "extracted_amounts": [
+        2880.0
+      ],
+      "latency_ms": 10570.51599999977
+    },
+    {
+      "claim_id": "FIELD-02",
+      "scenario": "Major amount mismatch and estimate dated before the loss",
+      "expected_route": "fraud_review",
+      "actual_route": "fraud_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.83,
+      "errors": [],
+      "factors": [
+        "The declared repair amount materially differs from the written estimate.",
+        "The repair estimate predates the reported incident."
+      ],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-01",
+        "ev-contract-c-04",
+        "ev-attachment-1",
+        "ev-attachment-2-1"
+      ],
+      "clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "extracted_amounts": [
+        980.0
+      ],
+      "latency_ms": 401.51679999689804
+    },
+    {
+      "claim_id": "FIELD-03",
+      "scenario": "Garage appointment pending with photo evidence only",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.08,
+      "errors": [],
+      "factors": [],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1"
+      ],
+      "clauses": [
+        "C-03"
+      ],
+      "extracted_amounts": [],
+      "latency_ms": 46.50000000037835
+    },
+    {
+      "claim_id": "FIELD-04",
+      "scenario": "Broker supplied a policy number absent from the catalog",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.08,
+      "errors": [],
+      "factors": [],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-attachment-1"
+      ],
+      "clauses": [
+        "C-03"
+      ],
+      "extracted_amounts": [
+        1750.0
+      ],
+      "latency_ms": 298.6882000004698
+    },
+    {
+      "claim_id": "FIELD-05",
+      "scenario": "Two different garage quotations with conflicting totals",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.43,
+      "errors": [],
+      "factors": [
+        "Submitted repair estimates contain materially different totals."
+      ],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1",
+        "ev-attachment-3-1",
+        "ev-attachment-2-1"
+      ],
+      "clauses": [
+        "C-03"
+      ],
+      "extracted_amounts": [
+        1700.0,
+        5200.0
+      ],
+      "latency_ms": 577.2056999994675
+    },
+    {
+      "claim_id": "FIELD-06",
+      "scenario": "Claimant accidentally uploaded the same estimate twice",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.23,
+      "errors": [],
+      "factors": [
+        "Two attachments contain exactly the same bytes."
+      ],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1",
+        "ev-attachment-2-1",
+        "ev-attachment-3-1"
+      ],
+      "clauses": [
+        "C-03"
+      ],
+      "extracted_amounts": [
+        1500.0
+      ],
+      "latency_ms": 390.77309999993304
+    },
+    {
+      "claim_id": "FIELD-07",
+      "scenario": "Incident falls before the policy period and the quote disagrees on the amount",
+      "expected_route": "fraud_review",
+      "actual_route": "fraud_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.83,
+      "errors": [],
+      "factors": [
+        "The incident date is outside the verified policy period.",
+        "The declared repair amount materially differs from the written estimate."
+      ],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-04",
+        "ev-policy",
+        "ev-attachment-1",
+        "ev-attachment-2-1"
+      ],
+      "clauses": [
+        "C-04"
+      ],
+      "extracted_amounts": [
+        1300.0
+      ],
+      "latency_ms": 299.86099999950966
+    },
+    {
+      "claim_id": "FIELD-08",
+      "scenario": "Sudden internal mechanical failure with no collision",
+      "expected_route": "automatic",
+      "actual_route": "automatic",
+      "expected_decision": "not_covered",
+      "actual_decision": "not_covered",
+      "score": 0.08,
+      "errors": [],
+      "factors": [],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-02"
+      ],
+      "clauses": [
+        "C-02"
+      ],
+      "extracted_amounts": [],
+      "latency_ms": 2.995899998495588
+    },
+    {
+      "claim_id": "FIELD-09",
+      "scenario": "Invoice identifies a different vehicle and materially different charge",
+      "expected_route": "fraud_review",
+      "actual_route": "fraud_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.83,
+      "errors": [],
+      "factors": [
+        "The declared repair amount materially differs from the written estimate.",
+        "The form and a supporting document identify different vehicles."
+      ],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-01",
+        "ev-contract-c-04",
+        "ev-attachment-1",
+        "ev-attachment-2-1"
+      ],
+      "clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "extracted_amounts": [
+        1510.0
+      ],
+      "latency_ms": 309.67729999974836
+    },
+    {
+      "claim_id": "FIELD-10",
+      "scenario": "Portal timestamp precedes the incident by one calendar day with otherwise matching evidence",
+      "expected_route": "human_review",
+      "actual_route": "fraud_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.63,
+      "errors": [],
+      "factors": [
+        "The claim was declared before the incident date."
+      ],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-policy",
+        "ev-contract-c-01",
+        "ev-contract-c-04",
+        "ev-attachment-1"
+      ],
+      "clauses": [
+        "C-01",
+        "C-04"
+      ],
+      "extracted_amounts": [
+        1900.0
+      ],
+      "latency_ms": 307.9892999994627
+    },
+    {
+      "claim_id": "FIELD-11",
+      "scenario": "Equivalent vehicle detail entered with different punctuation",
+      "expected_route": "human_review",
+      "actual_route": "human_review",
+      "expected_decision": "undetermined",
+      "actual_decision": "undetermined",
+      "score": 0.08,
+      "errors": [],
+      "factors": [],
+      "citations": [
+        "ev-claim",
+        "ev-audit",
+        "ev-contract-c-03",
+        "ev-policy",
+        "ev-attachment-1"
+      ],
+      "clauses": [
+        "C-03"
+      ],
+      "extracted_amounts": [
+        1140.0
+      ],
+      "latency_ms": 321.7807000000903
+    }
+  ]
+}

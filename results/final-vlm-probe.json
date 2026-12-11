@@ -1,0 +1,80 @@
+{
+  "checkpoint": "SmolVLM-256M-Instruct",
+  "protocol": "CarDD validation, one matched detector crop per image, frozen image-only classifier, two blank controls",
+  "crops": 8,
+  "segmentation_correct": 5,
+  "vlm_correct": 0,
+  "blank_uncertain": 2,
+  "rows": [
+    {
+      "case": 1,
+      "reference": "dent",
+      "segmentation_label": "dent",
+      "vlm_answer": "uncertain",
+      "wall_ms": 1233.7718999988283
+    },
+    {
+      "case": 2,
+      "reference": "glass shatter",
+      "segmentation_label": "glass shatter",
+      "vlm_answer": "lamp broken",
+      "wall_ms": 798.8191999975243
+    },
+    {
+      "case": 3,
+      "reference": "scratch",
+      "segmentation_label": "scratch",
+      "vlm_answer": "uncertain",
+      "wall_ms": 996.9873999980337
+    },
+    {
+      "case": 4,
+      "reference": "scratch",
+      "segmentation_label": "dent",
+      "vlm_answer": "lamp broken",
+      "wall_ms": 1001.3343999999051
+    },
+    {
+      "case": 5,
+      "reference": "dent",
+      "segmentation_label": "dent",
+      "vlm_answer": null,
+      "wall_ms": 1168.1790000002366
+    },
+    {
+      "case": 6,
+      "reference": "lamp broken",
+      "segmentation_label": "rach",
+      "vlm_answer": null,
+      "wall_ms": 1042.590500001097
+    },
+    {
+      "case": 7,
+      "reference": "lamp broken",
+      "segmentation_label": "mat bo phan",
+      "vlm_answer": "uncertain",
+      "wall_ms": 780.2946999981941
+    },
+    {
+      "case": 8,
+      "reference": "glass shatter",
+      "segmentation_label": "glass shatter",
+      "vlm_answer": "lamp broken",
+      "wall_ms": 762.718699999823
+    },
+    {
+      "case": 9,
+      "reference": "uncertain",
+      "segmentation_label": null,
+      "vlm_answer": "uncertain",
+      "wall_ms": 975.3551000030711
+    },
+    {
+      "case": 10,
+      "reference": "uncertain",
+      "segmentation_label": null,
+      "vlm_answer": "uncertain",
+      "wall_ms": 963.1999000012001
+    }
+  ]
+}

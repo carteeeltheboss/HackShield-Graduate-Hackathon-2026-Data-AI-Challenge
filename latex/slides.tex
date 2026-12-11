@@ -1,0 +1,335 @@
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{System architecture}
+\slidepurpose{Follow a claim from upload through validated decision}{Runtime}
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.92cm]
+  \node[stage,fill=blue!6] (in) at (0,0) {Claim JSON\\Photo \& estimate};
+  \node[component,fill=VCPale] (v) at (3.0,1.45) {YOLO11n-seg\\Damage regions};
+  \node[component,fill=VCPale] (d) at (3,0) {Tesseract / PDF\\Structured fields};
+  \node[component,fill=VCPale] (r) at (3,-1.45) {BM25 + concepts\\Contract clauses};
+  \node[datastore,fill=blue!7] (e) at (5.8,0) {EvidenceStore\\JSON Schema};
+  \node[component,fill=orange!12] (a) at (8.1,1.05) {Consistency \&\\fraud rules};
+  \node[component,fill=blue!10] (b) at (8.1,-.65) {Blind arbiter\\Citation check};
+  \node[result] (out) at (11.1,-.65) {Decision \& letter\\or human review};
+  \foreach \n in {v,d,r}{\draw[flow] (in.east)--(\n.west);\draw[flow] (\n.east)--(e.west);}
+  \draw[flow] (e.north east)--(a.west);
+  \draw[flow] (a.south)--(b.north);
+  \draw[criticalflow] (e.east)--(b.west);
+  \draw[flow] (b.east)--(out.west);
+  \node[note] at (6.1,-2.14) {Raw attachments stay with the specialists.};
+\end{tikzpicture}
+\medskip
+\begin{block}{Deterministic orchestration}
+One local Python pipeline records source references, checks evidence and hands the validated store to the arbiter.
+\end{block}
+\end{frame}
+
+\begin{frame}{EUR 1,550 with a complete evidence trail}
+\slidepurpose{Explain one automated decision using the organizer fixture}{Decision}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.44\textwidth}
+\includegraphics[width=\linewidth]{synthetic-vehicle.png}
+\smallskip
+\footnotesize Organizer illustration for CLM-SYN-001. Its authored description is the fixture evidence.
+\column{.53\textwidth}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Evidence & Result \\
+\midrule
+Estimate, page 1 & EUR 1,850 \\
+Verified policy & EUR 300 deductible \\
+C-01 & Collision coverage \\
+C-05 & Deductible applies \\
+\bottomrule
+\end{tabular}
+\begin{block}{EUR 1,850 $-$ EUR 300 = EUR 1,550}
+The JSON decision and draft letter carry the evidence references and the clause IDs.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Data and preprocessing}
+\slidepurpose{Keep image learning, external transfer and fraud experiments separate}{Data}
+\centering
+\begin{tikzpicture}[node distance=.55cm]
+  \node[stage,fill=blue!6] (m) {VehiDE\\13,945 photos};
+  \node[stage,fill=VCPale,right=of m] (c) {Decode check\\Format correction};
+  \node[stage,fill=VCPale,right=of c] (p) {Repair \& clip\\YOLO polygons};
+  \node[result,right=of p] (s) {11,589 train\\2,322 validation};
+  \draw[flow] (m)--(c); \draw[flow] (c)--(p); \draw[flow] (p)--(s);
+\end{tikzpicture}
+\medskip
+
+\begin{tabular}{@{}p{2.5cm}p{10.7cm}@{}}
+\toprule
+Dataset & Role \\
+\midrule
+VehiDE & 16 unreadable images removed. Exact train/validation duplicates stay outside training. \\
+CarDD COCO & Four compatible classes. 373 held-out test images after one earlier smoke-test photo was excluded. \\
+FUNSD & 50 test pages for spatial OCR scoring. \\
+Fraud Oracle / Claims 2021 & Independent chronological splits with separate preprocessing and thresholds. \\
+Organizer fixtures & Four expected decision paths plus the sample case. \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Three GPU transfer-learning passes}
+\slidepurpose{Make the training budget and final selection reproducible}{Vision training}
+\small
+\centering
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Pass & Images & Input & Batch & Epochs & Strategy \\
+\midrule
+First pass & 1,150 & 416 & 8 & 6 & COCO YOLO11n-seg transfer \\
+Refinement & 1,650 & 512 & 8 & 9 & AdamW, gentle augmentation \\
+Final & 1,250 & 608 & 8 & 6 & 625 reserved for small dents/scratches \\
+\bottomrule
+\end{tabular}
+\medskip
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.48\textwidth}
+\begin{block}{Hardware}
+RTX 4070 Laptop GPU, 8,188 MiB VRAM. The final trainer displayed up to 2.39 GB. Windows, 31.71 GiB RAM, CUDA 12.6 and mixed precision.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Final settings}
+Six-minute budget, 381 s call time. AdamW 0.00045, patience 2, seed 42, mask ratio 2. Deployed inference stays at 416 pixels.
+\end{block}
+\end{columns}
+\footnotesize Full trainer snapshots are in \texttt{latex/config/}.
+\end{frame}
+
+\begin{frame}{VehiDE mask AP by damage class}
+\slidepurpose{Show where the final model gained and where review remains necessary}{Validation at 416 px}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=.95\linewidth,height=5.05cm,bar width=8pt,
+ylabel={Mask AP50},ymin=0,ymax=.57,
+symbolic x coords={Lamp,Missing,Dent,Tear,Puncture,Scratch,Glass},
+xtick=data,xticklabel style={font=\scriptsize},yticklabel style={font=\scriptsize},
+ymajorgrids,grid style={gray!18},enlarge x limits=.09,
+legend style={at={(.012,.985)},anchor=north west,legend columns=2,draw=none,font=\scriptsize}]
+\addplot[fill=VCMuted,draw=none] coordinates {(Lamp,.091) (Missing,.329) (Dent,.064) (Tear,.085) (Puncture,.271) (Scratch,.059) (Glass,.480)};
+\addplot[fill=VCTeal,draw=none] coordinates {(Lamp,.110) (Missing,.361) (Dent,.065) (Tear,.097) (Puncture,.277) (Scratch,.076) (Glass,.455)};
+\legend{Refined,Final}
+\end{axis}
+\end{tikzpicture}
+
+\small Final box AP50 \textbf{0.242} \hfill Final mask AP50 \textbf{0.206} \hfill Mask AP50--95 \textbf{0.100}
+\end{frame}
+
+\begin{frame}{External transfer and missed damage}
+\slidepurpose{Separate model selection from held-out transfer}{Validation}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.51\textwidth}
+\textbf{CarDD test transfer}\par
+\smallskip
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Mask AP50 & Refined & Final \\
+\midrule
+Dent & 0.229 & 0.208 \\
+Scratch & 0.162 & 0.209 \\
+Shattered glass & 0.874 & 0.863 \\
+Broken lamp & 0.270 & 0.359 \\
+\textbf{Mean} & \textbf{0.384} & \textbf{0.410} \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\footnotesize 373 images with four shared classes. One previously inspected image was excluded.
+\column{.46\textwidth}
+\begin{block}{Most failures were misses}
+On 100 VehiDE validation images, 104/113 scratches and 31/33 dents had no overlapping prediction at the study cutoff.
+\end{block}
+\begin{block}{External check}
+On the shared VehiDE development classes at 640 pixels, final mask AP50 was 0.304. ColCar ONNX reached 0.221.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{OCR turns a scanned estimate into cited fields}
+\slidepurpose{Track a field back to the original document page}{Document agent}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.47\textwidth}
+\includegraphics[width=.97\linewidth]{synthetic-scan.png}
+\footnotesize Generated scan used in the independent intake scenario.
+\column{.49\textwidth}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Field & Parsed value \\
+\midrule
+Grand total & EUR 980 \\
+Estimate date & 2026-10-02 \\
+Vehicle & hatchback A \\
+Source & garage-scan-1.pdf, page 1 \\
+\bottomrule
+\end{tabular}
+\begin{block}{Measured OCR}
+Tesseract mode 11 reached spatial word F1 \textbf{0.624} on 50 FUNSD pages. PyMuPDF rasterizes scans. pypdf handles a usable text layer.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Contract retrieval preserves clause boundaries}
+\slidepurpose{Distinguish search relevance from evidence validation}{Contract agent}
+\centering
+\begin{tikzpicture}[node distance=.5cm]
+  \node[stage,fill=blue!6] (q) {Claim context};
+  \node[stage,fill=VCPale,right=of q] (bm) {BM25 terms\\+ policy concepts};
+  \node[stage,fill=VCPale,right=of bm] (ch) {Whole numbered\\clauses};
+  \node[result,right=of ch] (ex) {Exact excerpt\\+ evidence ID};
+  \draw[flow] (q)--(bm); \draw[flow] (bm)--(ch); \draw[flow] (ch)--(ex);
+\end{tikzpicture}
+\medskip
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.49\textwidth}
+\begin{block}{22 of 23 at rank one}
+Expanded evaluation includes three unrelated questions. The earlier ranker answered 11 of 23 correctly.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Citations pass a separate gate}
+The source excerpt, clause ID, evidence ID and decision references must agree before a decision is accepted.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Fraud review comes from documented discrepancies}
+\slidepurpose{Separate suspicion, manual review and independent ML experiments}{Fraud assessment}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.52\textwidth}
+\begin{tikzpicture}[x=1cm,y=.95cm]
+  \node[component,fill=blue!7] (x) at (1.35,2) {Prior-event estimate\\+0.35 timing};
+  \node[component,fill=blue!7] (y) at (1.35,.8) {Material price conflict\\+0.40 amount};
+  \node[result] (z) at (4.6,1.4) {0.83 score\\0.60 review gate};
+  \draw[flow] (x.east)--(z.west);
+  \draw[flow] (y.east)--(z.west);
+\end{tikzpicture}
+
+\footnotesize The score starts at 0.08. Each category contributes its strongest signal. The score drives review triage.
+\column{.45\textwidth}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Independent experiment & Test AP \\
+\midrule
+Oracle, Random Forest & 0.092 \\
+Claims 2021, XGBoost & 0.255 \\
+\bottomrule
+\end{tabular}
+\begin{block}{Intake features}
+Benchmark features include prior claims and vehicle attributes. Live triage uses the submitted evidence instead.
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Application and evaluation}
+\slidepurpose{Show deployment behavior and remaining uncertainty}{Verification}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.5\textwidth}
+\begin{block}{What reviewers can do}
+Upload a photo and scanned PDF, inspect each specialist's evidence, follow the cited policy clauses, and save a review note. The app exports JSON and a draft letter.
+\end{block}
+\begin{block}{What was measured}
+4/4 organizer routes, 11/11 new decision types, 10/11 exact new routes, and 11/11 new citation sets.
+\end{block}
+\column{.47\textwidth}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Prior multimodal benchmark & Runtime \\
+\midrule
+Warm mean & 320 ms \\
+Warm p95 & 331 ms \\
+Cold median & 9.41 s \\
+\bottomrule
+\end{tabular}
+\begin{block}{Failure to discuss}
+A one-day timestamp discrepancy caused one extra fraud review. An authoritative timezone would help resolve it.
+\end{block}
+\footnotesize Timing uses the preceding optimization checkpoint. Final vision quality was tested separately.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Code, deck and model weights}
+\slidepurpose{Open the complete submission from either repository}{Delivery}
+\begin{columns}[T,totalwidth=\textwidth]
+\column{.48\textwidth}
+\centering
+\textbf{GitHub submission}\par\smallskip
+\href{\GitHubURL}{\includegraphics[width=3.0cm]{github.png}}\par
+\smallskip
+\href{\GitHubURL}{Open the team-vericlaim branch}\par\medskip
+{\tiny\url{https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/team-vericlaim}}
+\column{.48\textwidth}
+\centering
+\textbf{Hugging Face}\par\smallskip
+\href{\HuggingFaceURL}{\includegraphics[width=3.0cm]{huggingface.png}}\par
+\smallskip
+\href{\HuggingFaceURL}{Open the model card and checkpoints}\par\medskip
+{\tiny\url{https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation}}
+\end{columns}
+\end{frame}
+
+\appendix
+\begin{frame}{Appendix · Training settings}
+\scriptsize
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Setting & First & Refined & Final \\
+\midrule
+Time budget, minutes & 4.5 & 8 & 6 \\
+Actual call duration, seconds & 289 & 501 & 381 \\
+Initial epoch schedule & 3 & 12 & 12 \\
+Timed epochs completed & 6 & 9 & 6 \\
+Image count / input px & 1,150 / 416 & 1,650 / 512 & 1,250 / 608 \\
+Optimizer & Auto & AdamW & AdamW \\
+Configured initial LR & 0.01 (auto may override) & 0.0012 & 0.00045 \\
+Mosaic / scale & 1.0 / 0.50 & 0.25 / 0.25 & 0.10 / 0.15 \\
+Degrees / translation & 0 / 0.10 & 4 / 0.08 & 3 / 0.06 \\
+Mask overlap / mask ratio & True / 4 & False / 4 & False / 2 \\
+Close mosaic & 0 & 2 & 2 \\
+Patience / seed & 2 / 42 & 2 / 42 & 2 / 42 \\
+\bottomrule
+\end{tabular}
+\medskip
+
+\footnotesize Batch 8, AMP enabled, checkpoint save period 1. Full YAML contains augmentation defaults, losses, optimizer schedule and runtime switches.
+\end{frame}
+
+\begin{frame}{Appendix · Technologies and reproducibility}
+\small
+\begin{tabular}{@{}p{3.1cm}p{10.6cm}@{}}
+\toprule
+Component & Technology and role \\
+\midrule
+Application & Streamlit, Python 3.12, JSON Schema, Pillow, pytest and AppTest \\
+Preparation & pandas, NumPy, Shapely, exact SHA-256 screening, local hard links, Jupyter \\
+Vision & PyTorch, CUDA, Ultralytics YOLO11n-seg, PyCOCOtools, TorchScript \\
+Local vision alternatives & ColCar with ONNX Runtime. SmolVLM-256M with Transformers on masked crops. \\
+Documents & Tesseract, pypdf, PyMuPDF. OCR mode 11 and English benchmark. RapidOCR compared on 10 pages. \\
+Contract retrieval & Clause chunks, BM25, concept anchors, exact excerpt and citation checks \\
+Fraud experiments & scikit-learn preprocessing, Logistic Regression, Random Forest, XGBoost, joblib \\
+Publication & GitHub team branch, Hugging Face weights, TeX Live, Beamer and TikZ \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Appendix · Grounded vision-language probe}
+\slidepurpose{Test region classification without granting authority to generated text}{Exploratory experiment}
+\centering
+\begin{tikzpicture}[node distance=.5cm]
+  \node[stage,fill=blue!6] (p) {Detector region};
+  \node[stage,fill=VCPale,right=of p] (m) {Masked crop};
+  \node[stage,fill=VCPale,right=of m] (c) {Four labels\\or uncertain};
+  \node[result,right=of c] (o) {Offline\\comparison};
+  \draw[flow] (p)--(m); \draw[flow] (m)--(c); \draw[flow] (c)--(o);
+\end{tikzpicture}
+\medskip
+\begin{block}{Eight aligned CarDD validation crops}
+The previous detector labeled five correctly. SmolVLM-256M labeled zero correctly and abstained on both blank controls. The probe is outside the production evidence pipeline.
+\end{block}
+\end{frame}

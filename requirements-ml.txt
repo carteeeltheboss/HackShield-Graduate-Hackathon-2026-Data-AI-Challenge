@@ -1,0 +1,14 @@
+-r requirements.txt
+ultralytics==8.4.233
+shapely>=2,<3
+pandas>=2,<4
+numpy>=1.26,<3
+scikit-learn>=1.4,<2
+xgboost>=2,<4
+matplotlib>=3.8,<4
+PyYAML>=6,<7
+nbconvert>=7,<8
+ipykernel>=6,<8
+pytest>=8,<10
+psutil>=6,<8
+pycocotools>=2.0.11,<3

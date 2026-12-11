@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["claim_id", "decision", "route", "fraud_score", "fraud_risk", "fraud_signals",
+    "eligible_amount_eur", "citations", "clause_ids", "confidence", "needs_human_review", "explanation"],
+  "properties": {
+    "claim_id": {"type": "string", "minLength": 1},
+    "decision": {"enum": ["covered", "not_covered", "undetermined"]},
+    "route": {"enum": ["automatic", "human_review", "fraud_review"]},
+    "fraud_score": {"type": "number", "minimum": 0, "maximum": 1},
+    "fraud_risk": {"enum": ["low", "elevated", "high", "unknown"]},
+    "fraud_signals": {"type": "array", "items": {"type": "string"}},
+    "eligible_amount_eur": {"type": ["number", "null"], "minimum": 0},
+    "citations": {"type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^ev-[a-z0-9-]+$"}},
+    "clause_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "needs_human_review": {"type": "boolean"},
+    "explanation": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {"if": {"properties": {"route": {"const": "automatic"}}},
+     "then": {"properties": {"needs_human_review": {"const": false}, "decision": {"enum": ["covered", "not_covered"]}}},
+     "else": {"properties": {"needs_human_review": {"const": true}, "decision": {"const": "undetermined"}}}},
+    {"if": {"properties": {"decision": {"const": "covered"}}},
+     "then": {"properties": {"eligible_amount_eur": {"type": "number"}}},
+     "else": {"properties": {"eligible_amount_eur": {"type": "null"}}}}
+  ]
+}

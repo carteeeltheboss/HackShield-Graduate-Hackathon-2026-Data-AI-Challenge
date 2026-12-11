@@ -1,5 +1,26 @@
 # Architecture de reference
 
+## Local implementation
+
+```mermaid
+flowchart TD
+    Intake[JSON claim and attachments] --> Validate[Validate and classify]
+    Validate --> Vision[Vision agent]
+    Validate --> Docs[Text, PDF and OCR agent]
+    Validate --> Contract[Policy catalog and clause retrieval]
+    Vision --> Facts[Structured evidence]
+    Docs --> Facts
+    Contract --> Facts
+    Facts --> Audit[Evidence consistency and fraud scoring]
+    Audit --> Store[Validated EvidenceStore]
+    Store --> Arbiter[Blind decision arbiter]
+    Arbiter --> Check[Validate evidence IDs, clauses and compensation]
+    Check --> Letter[Decision and draft letter]
+    Check --> Review[Human review queue]
+```
+
+Only the intake and specialist stages receive raw attachments. The arbiter takes the EvidenceStore as its only argument. The coordinator validates the exact retrieved text before arbitration and rejects invalid decisions after arbitration. When a specialist fails, its state becomes an evidence record and the remaining specialists run. Reviewers can record a status and note in the Streamlit session without changing the original decision or its citations.
+
 ```text
 Dossier entrant
     |

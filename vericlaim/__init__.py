@@ -1,0 +1,1 @@
+"""VeriClaim local hackathon prototype."""

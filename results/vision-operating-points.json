@@ -1,0 +1,110 @@
+{
+  "baseline_416": {
+    "images": 100,
+    "size": 416,
+    "mean_ms": 26.208924242419382,
+    "p95_ms": 45.064769999953555,
+    "points": {
+      "0.2": {
+        "target_objects": 266,
+        "predictions": 60,
+        "matched_objects": 24,
+        "precision": 0.4,
+        "recall": 0.09022556390977443
+      },
+      "0.3": {
+        "target_objects": 266,
+        "predictions": 32,
+        "matched_objects": 19,
+        "precision": 0.59375,
+        "recall": 0.07142857142857142
+      },
+      "0.45": {
+        "target_objects": 266,
+        "predictions": 14,
+        "matched_objects": 10,
+        "precision": 0.7142857142857143,
+        "recall": 0.03759398496240601
+      },
+      "0.7": {
+        "target_objects": 266,
+        "predictions": 6,
+        "matched_objects": 6,
+        "precision": 1.0,
+        "recall": 0.022556390977443608
+      }
+    }
+  },
+  "refined_416": {
+    "images": 100,
+    "size": 416,
+    "mean_ms": 26.85612727278071,
+    "p95_ms": 39.55366000118374,
+    "points": {
+      "0.2": {
+        "target_objects": 266,
+        "predictions": 62,
+        "matched_objects": 33,
+        "precision": 0.532258064516129,
+        "recall": 0.12406015037593984
+      },
+      "0.3": {
+        "target_objects": 266,
+        "predictions": 35,
+        "matched_objects": 22,
+        "precision": 0.6285714285714286,
+        "recall": 0.08270676691729323
+      },
+      "0.45": {
+        "target_objects": 266,
+        "predictions": 19,
+        "matched_objects": 14,
+        "precision": 0.7368421052631579,
+        "recall": 0.05263157894736842
+      },
+      "0.7": {
+        "target_objects": 266,
+        "predictions": 8,
+        "matched_objects": 7,
+        "precision": 0.875,
+        "recall": 0.02631578947368421
+      }
+    }
+  },
+  "refined_512": {
+    "images": 100,
+    "size": 512,
+    "mean_ms": 30.95440707075988,
+    "p95_ms": 55.09627999963412,
+    "points": {
+      "0.2": {
+        "target_objects": 266,
+        "predictions": 56,
+        "matched_objects": 31,
+        "precision": 0.5535714285714286,
+        "recall": 0.11654135338345864
+      },
+      "0.3": {
+        "target_objects": 266,
+        "predictions": 39,
+        "matched_objects": 27,
+        "precision": 0.6923076923076923,
+        "recall": 0.10150375939849623
+      },
+      "0.45": {
+        "target_objects": 266,
+        "predictions": 25,
+        "matched_objects": 18,
+        "precision": 0.72,
+        "recall": 0.06766917293233082
+      },
+      "0.7": {
+        "target_objects": 266,
+        "predictions": 11,
+        "matched_objects": 9,
+        "precision": 0.8181818181818182,
+        "recall": 0.03383458646616541
+      }
+    }
+  }
+}

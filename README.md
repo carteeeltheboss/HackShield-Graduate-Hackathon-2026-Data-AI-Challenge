@@ -1,8 +1,99 @@
 # VeriClaim Hackathon
 
+**An evidence-backed triage desk for motor insurance claims.**
+
+**HANFAOUI Karim · KAFIF Imane** · HackShield Graduate Hackathon 2026
+
+[![Model on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model%20weights-yellow)](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation)
+[![Beamer deck](https://img.shields.io/badge/Beamer-Technical%20deck-155b78)](latex/presentation.pdf)
+[![Evaluation](https://img.shields.io/badge/Results-Final%20evaluation-176b68)](results/FINAL_DELIVERY.md)
+
+| Review the decision | Inspect the evidence | Run the model |
+| --- | --- | --- |
+| The sample collision yields **EUR 1,550** after the deductible. | Every decision cites existing evidence IDs and exact clause excerpts. | The final checkpoint reaches **0.206 mask AP50** on VehiDE and **0.410** on the four mapped CarDD classes. |
+
+Start with the [architecture](ARCHITECTURE.md), the [seven-minute demo](latex/RUN_OF_SHOW.md), or the [model card](release/MODEL_CARD.md).
+
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 
 Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+
+## Run VeriClaim locally
+
+Use Python 3.12 from the repository root.
+
+```powershell
+py -3.12 -m pip install -r requirements.txt
+py -3.12 -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+For vehicle-photo inference, install Ultralytics and download the verified checkpoint from [Hugging Face](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation).
+
+```powershell
+py -3.12 -m pip install ultralytics==8.4.233 huggingface_hub
+hf download carteeeltheboss/vericlaim-damage-segmentation deployed.pt --local-dir artifacts/vision
+```
+
+Open [VeriClaim locally](http://127.0.0.1:8501). Select `CLM-SYN-001` and assess the claim to see the coverage, deductible, evidence and draft letter. Choose `CLM-SYN-002` to try the review queue. The base install runs all organizer fixtures using their supplied assets. For scanned PDFs or image documents, install Tesseract and put its executable on `PATH` or set `TESSERACT_CMD`. Set `VERICLAIM_OCR_LANG` to `eng+fra` for the bilingual dictionaries when both are installed. The OCR benchmark used `eng`.
+
+The [final report](results/FINAL_DELIVERY.md) covers the deployed model and the held-out CarDD transfer check. The [optimization report](results/OPTIMIZATION.md) covers the earlier retrieval, OCR and latency comparison. The app loads the final checkpoint from `artifacts/vision/deployed.pt`. A raster detection can support automatic approval only when its damage type matches the declaration at confidence 0.70 or higher. Other decision checks still apply.
+
+Uploaded claims use the structure in [claims.json](data/synthetic-dataset/claims.json). Enter an existing `policy_id` from the [catalog](data/synthetic-dataset/policies.json) and supply attachments through the upload controls. Use synthetic claims when demonstrating the application. Review notes are scoped to the browser session and included in its downloaded report.
+
+### Reproduce preprocessing, training and evaluation
+
+The notebook commands use the default Jupyter kernel. In a multi-environment installation, select the kernel that uses the same Python as the project.
+
+```powershell
+py -3.12 -m pip install -r requirements-ml.txt
+# Windows and NVIDIA CUDA 12.6, if the existing PyTorch install is CPU-only
+py -3.12 -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
+# For a new data workspace, first prepare the downloaded archives per data/README.md.
+jupyter nbconvert --to notebook --execute --inplace notebooks/02_preprocessing.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/03_fraud_modeling.ipynb
+New-Item -ItemType Directory -Force artifacts/vision | Out-Null
+curl.exe -fL https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n-seg.pt -o artifacts/vision/yolo11n-seg.pt
+py -3.12 -m vericlaim.train_vision --epochs 3 --minutes 4.5 --batch 8
+py -3.12 -c "from ultralytics import YOLO; YOLO('artifacts/vision/best.pt').export(format='torchscript', imgsz=416, device='cpu')"
+py -3.12 -m vericlaim.evaluate
+jupyter nbconvert --to notebook --execute --inplace notebooks/04_evaluation.ipynb
+py -3.12 -m pytest -q
+```
+
+Run preprocessing on the same volume as the source images to use hard links. Its outputs are in `data/processed/`. The vision run selects CUDA when available. `--minutes` sets the training budget, and Ultralytics adapts the initial `--epochs` schedule to that budget. Final evaluation runs after training. Use `--evaluate-only` to reuse the existing checkpoint, and use `--device cpu --train-images 300` for a shorter CPU experiment. The app falls back to `artifacts/vision/best.pt` when a refined checkpoint has yet to be promoted. It routes unreadable photos or unavailable checkpoints to review. `VERICLAIM_VISION_MODEL` and `VERICLAIM_VISION_DEVICE` override the model path and device.
+
+### Reproduce the optimization pass
+
+```powershell
+py -3.12 -m vericlaim.train_vision --refine --weights artifacts/vision/best.pt --output-dir artifacts/vision-refined --epochs 12 --minutes 8 --train-images 1650 --train-size 512 --eval-size 416 --batch 8
+py -3.12 -m vericlaim.vision_checks
+py -3.12 -m vericlaim.benchmark_ocr
+# Optional with RapidOCR installed
+py -3.12 -m vericlaim.benchmark_ocr --limit 10 --rapid --output results/ocr-alternatives-subset.json
+# Promote only after comparing the validation scores.
+Copy-Item artifacts/vision-refined/best.pt artifacts/vision/deployed.pt
+py -3.12 -m vericlaim.validate_workflows --checkpoint artifacts/vision/deployed.pt --label after
+py -3.12 -m vericlaim.evaluate
+py -3.12 -m pytest -q
+```
+
+The expanded retrieval benchmark uses [fixed questions](tests/fixtures/retrieval_questions.json), including out-of-scope queries. The multimodal latency runner uses existing VehiDE and CarDD test photos with generated, scanned PDF claims. Run GPU comparisons sequentially for comparable latency. Set `VERICLAIM_VISION_DEVICE=cpu` for the workflow runner on a CPU-only machine.
+
+The local optimization artifacts include `artifacts/optimization/baseline-source.zip`. To replay the original workflow beside the refinement, expand that archive at the repository root and run `py -3.12 -m vericlaim.validate_workflows --package vericlaim_before --checkpoint artifacts/vision/best.pt --label before`.
+
+### Final reproduction and delivery
+
+```powershell
+py -3.12 -m vericlaim.train_vision --focus-small --weights artifacts/vision-refined/best.pt --output-dir artifacts/vision-final-candidate --epochs 12 --minutes 6 --train-images 1250 --train-size 608 --eval-size 416 --batch 8
+py -3.12 -m vericlaim.final_vision_eval
+py -3.12 -m vericlaim.final_claim_evaluation
+py -3.12 -m pytest -q
+py -3.12 latex/build.py
+```
+
+The CarDD transfer evaluation and real-photo integration test require the local research datasets. The scanned-document test requires Tesseract. Public notebooks retain aggregate outputs. Run their image cells locally to regenerate licensed dataset previews. Load operator-supplied model files only from a trusted release, and compare the published [checksums](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation/resolve/main/SHA256SUMS.txt).
+
+See the [evaluation report and demo plan](results/REPORT.md), [architecture](ARCHITECTURE.md#local-implementation) and [dataset notes](data/README.md). The selected fraud pipelines are saved in `artifacts/fraud/`; the application scores structured evidence because the training features are unavailable at claim intake. The organizer’s EvidenceStore schema remains authoritative. The [decision schema](contracts/decision.schema.json) adopts the organizer’s example fields and adds `clause_ids` so decision citations can all resolve to EvidenceStore IDs.
 
 ## Demarrage rapide
 

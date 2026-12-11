@@ -1,0 +1,521 @@
+{
+  "checkpoint": "artifacts\\vision\\deployed.pt",
+  "unseen_cases": [
+    {
+      "claim_id": "UNSEEN-RASTER-01",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "fraud_score": 0.08,
+      "errors": [],
+      "real_photo_instances": 1,
+      "extracted_totals": [
+        2250.0
+      ],
+      "evidence_ids": 10
+    },
+    {
+      "claim_id": "UNSEEN-CONFLICT-01",
+      "expected_route": "fraud_review",
+      "route": "fraud_review",
+      "fraud_score": 0.83,
+      "errors": [],
+      "real_photo_instances": 0,
+      "extracted_totals": [
+        950.0
+      ],
+      "evidence_ids": 10
+    },
+    {
+      "claim_id": "UNSEEN-MISSING-01",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "fraud_score": 0.08,
+      "errors": [],
+      "real_photo_instances": 0,
+      "extracted_totals": [],
+      "evidence_ids": 9
+    },
+    {
+      "claim_id": "UNSEEN-POLICY-01",
+      "expected_route": "human_review",
+      "route": "human_review",
+      "fraud_score": 0.08,
+      "errors": [],
+      "real_photo_instances": 1,
+      "extracted_totals": [
+        2250.0
+      ],
+      "evidence_ids": 9
+    }
+  ],
+  "cold_runs": [
+    {
+      "request_plus_module_initialization_ms": 9306.273500002135,
+      "stages_ms": {
+        "ingestion": 0.7177000006777234,
+        "vision": 8726.006299999426,
+        "documents": 573.576900002081,
+        "retrieval": 2.573999998276122,
+        "fraud_and_audit": 0.07759999789413996,
+        "decision": 3.2976000002236106,
+        "total": 9306.259500001033
+      },
+      "case": {
+        "claim_id": "UNSEEN-RASTER-01",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "fraud_score": 0.08,
+        "errors": [],
+        "real_photo_instances": 1,
+        "extracted_totals": [
+          2250.0
+        ],
+        "evidence_ids": 10
+      },
+      "process_wall_ms": 13385.095400000864
+    },
+    {
+      "request_plus_module_initialization_ms": 9901.604400001816,
+      "stages_ms": {
+        "ingestion": 0.7456999992427882,
+        "vision": 9189.210299999104,
+        "documents": 705.6052000007185,
+        "retrieval": 2.6066999998874962,
+        "fraud_and_audit": 0.07800000093993731,
+        "decision": 3.3273000008193776,
+        "total": 9901.582400001644
+      },
+      "case": {
+        "claim_id": "UNSEEN-RASTER-01",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "fraud_score": 0.08,
+        "errors": [],
+        "real_photo_instances": 1,
+        "extracted_totals": [
+          2250.0
+        ],
+        "evidence_ids": 10
+      },
+      "process_wall_ms": 13865.675500001089
+    },
+    {
+      "request_plus_module_initialization_ms": 9406.50999999707,
+      "stages_ms": {
+        "ingestion": 0.9322000005340669,
+        "vision": 8981.547799998225,
+        "documents": 411.6563999996288,
+        "retrieval": 3.623900000093272,
+        "fraud_and_audit": 0.07679999907850288,
+        "decision": 8.634699999674922,
+        "total": 9406.48130000045
+      },
+      "case": {
+        "claim_id": "UNSEEN-RASTER-01",
+        "expected_route": "human_review",
+        "route": "human_review",
+        "fraud_score": 0.08,
+        "errors": [],
+        "real_photo_instances": 1,
+        "extracted_totals": [
+          2250.0
+        ],
+        "evidence_ids": 10
+      },
+      "process_wall_ms": 13547.892799997499
+    }
+  ],
+  "warm_repeats": 12,
+  "warm": {
+    "mean_ms": 320.3107749992948,
+    "p95_ms": 330.7399249988521
+  },
+  "warm_stages": {
+    "ingestion": {
+      "mean_ms": 0.1003499998356953,
+      "p95_ms": 0.18057000088447234
+    },
+    "vision": {
+      "mean_ms": 41.75084999981967,
+      "p95_ms": 49.87326499995106
+    },
+    "documents": {
+      "mean_ms": 274.05702500012313,
+      "p95_ms": 287.30130499934603
+    },
+    "retrieval": {
+      "mean_ms": 0.18175833398951605,
+      "p95_ms": 0.5100699996546605
+    },
+    "fraud_and_audit": {
+      "mean_ms": 0.0628166662863805,
+      "p95_ms": 0.15148499860515577
+    },
+    "decision": {
+      "mean_ms": 4.064066666918127,
+      "p95_ms": 8.251035000284897
+    },
+    "total": {
+      "mean_ms": 320.22699999924953,
+      "p95_ms": 330.7206999979826
+    }
+  },
+  "retrieval_original": {
+    "queries": [
+      {
+        "question": "Which section covers collision damage inside the policy dates?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01",
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Is an impact insured while the policy is active?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01",
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Can an engine breakdown without a crash be covered?",
+        "expected": "C-02",
+        "ranked": [
+          "C-02",
+          "C-01"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Which clause explains mechanical exclusions?",
+        "expected": "C-02",
+        "ranked": [
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "What documentation is needed when a claimant's evidence is missing?",
+        "expected": "C-03",
+        "ranked": [
+          "C-03"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Do absent receipts require a review?",
+        "expected": "C-03",
+        "ranked": [
+          "C-03",
+          "C-04"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "What happens when claim facts disagree with the quote?",
+        "expected": "C-04",
+        "ranked": [
+          "C-04",
+          "C-05"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "When do material contradictions require fraud review?",
+        "expected": "C-04",
+        "ranked": [
+          "C-04",
+          "C-03"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "How is the deductible subtracted from the eligible repair amount?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Which excess reduces the payout?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      }
+    ],
+    "top1": 10,
+    "top3": 10,
+    "exact_result_sets": 10,
+    "mean_ms": 0.19123000092804432,
+    "p95_ms": 0.43127500157424936
+  },
+  "retrieval_expanded": {
+    "queries": [
+      {
+        "question": "A sideswipe happened halfway through the insured term. Where are the conditions for cover?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01",
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "What governs a fender bender reported during the period of insurance?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "I struck a post. Which clause applies to impact damage?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Does an insured road impact have to agree with the description of events?",
+        "expected": "C-01",
+        "ranked": [
+          "C-01",
+          "C-03",
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "The gearbox stopped working on its own. Is there an exclusion?",
+        "expected": "C-02",
+        "ranked": [
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "A seized motor and no accident: which section applies?",
+        "expected": "C-02",
+        "ranked": [
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "My transmission gave out while I was driving, with no impact.",
+        "expected": "C-02",
+        "ranked": [
+          "C-02",
+          "C-01"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Which provision addresses a part wearing out without a road accident?",
+        "expected": "C-02",
+        "ranked": [
+          "C-02"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "The claimant has no pictures or other proof yet. What do we ask for?",
+        "expected": "C-03",
+        "ranked": [
+          "C-03",
+          "C-04"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "An adjuster has the narrative but has received zero supporting paperwork.",
+        "expected": "C-03",
+        "ranked": [
+          "C-03"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "What material should I submit to substantiate my account?",
+        "expected": "C-03",
+        "ranked": [
+          "C-03",
+          "C-04"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Without a picture of the damaged panel, should a person examine the file?",
+        "expected": "C-03",
+        "ranked": [
+          "C-02"
+        ],
+        "top1": false,
+        "top3": false,
+        "exact_excerpts": true
+      },
+      {
+        "question": "The invoice gives a materially different timeline from the driver's account.",
+        "expected": "C-04",
+        "ranked": [
+          "C-04"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Two accounts of the loss conflict. Which provision requires escalation?",
+        "expected": "C-04",
+        "ranked": [
+          "C-04",
+          "C-03"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Does a red flag itself establish that deception occurred?",
+        "expected": "C-04",
+        "ranked": [
+          "C-04",
+          "C-03"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "What should happen if the garage bill and the reported loss tell different stories?",
+        "expected": "C-04",
+        "ranked": [
+          "C-04",
+          "C-01"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Where is the amount I must pay out of pocket defined?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05",
+          "C-03"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Which provision tells the insurer to take the policyholder's share off the garage bill?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "What amount do I have to absorb before reimbursement?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Who bears the first portion of an otherwise eligible repair bill?",
+        "expected": "C-05",
+        "ranked": [
+          "C-05"
+        ],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "How can I reset my email password?",
+        "expected": null,
+        "ranked": [],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "Where can I order a replacement printer cartridge?",
+        "expected": null,
+        "ranked": [],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      },
+      {
+        "question": "What is the weather forecast for the weekend?",
+        "expected": null,
+        "ranked": [],
+        "top1": true,
+        "top3": true,
+        "exact_excerpts": true
+      }
+    ],
+    "top1": 22,
+    "top3": 22,
+    "exact_result_sets": 20,
+    "mean_ms": 0.13894782608511616,
+    "p95_ms": 0.19935000018449497
+  }
+}

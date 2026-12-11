@@ -1,0 +1,49 @@
+{
+  "protocol": "Normalized word multiset overlap per page, official FUNSD test, serial CPU calls",
+  "results": {
+    "tesseract_psm_11": {
+      "pages": 10,
+      "matched_words": 1116,
+      "reference_words": 1780,
+      "recognized_words": 1625,
+      "precision": 0.6867692307692308,
+      "recall": 0.6269662921348315,
+      "f1": 0.6555066079295154,
+      "mean_ms": 319.78052999947977,
+      "p95_ms": 403.7672749987905
+    },
+    "tesseract_psm_6": {
+      "pages": 10,
+      "matched_words": 990,
+      "reference_words": 1780,
+      "recognized_words": 1628,
+      "precision": 0.6081081081081081,
+      "recall": 0.5561797752808989,
+      "f1": 0.5809859154929577,
+      "mean_ms": 349.46159000064654,
+      "p95_ms": 458.9563150013418
+    },
+    "tesseract_psm_3": {
+      "pages": 10,
+      "matched_words": 1109,
+      "reference_words": 1780,
+      "recognized_words": 1572,
+      "precision": 0.705470737913486,
+      "recall": 0.6230337078651685,
+      "f1": 0.6616945107398569,
+      "mean_ms": 333.26555999992706,
+      "p95_ms": 422.8447450010208
+    },
+    "rapidocr_onnx": {
+      "pages": 10,
+      "matched_words": 703,
+      "reference_words": 1780,
+      "recognized_words": 1040,
+      "precision": 0.6759615384615385,
+      "recall": 0.3949438202247191,
+      "f1": 0.49858156028368794,
+      "mean_ms": 6669.640920000893,
+      "p95_ms": 9438.074600000982
+    }
+  }
+}

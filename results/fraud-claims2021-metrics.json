@@ -1,0 +1,126 @@
+{
+  "experiment": "claims2021",
+  "selected": "xgboost",
+  "metrics": {
+    "prevalence_baseline": {
+      "threshold": 0.5,
+      "fit_seconds": 0.07103410000127042,
+      "validation_pr_auc_ap": 0.1709748892171344,
+      "pr_auc_ap": 0.16679076693968728,
+      "roc_auc": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "confusion": [
+        [
+          2238,
+          0
+        ],
+        [
+          448,
+          0
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "threshold": 0.4707677973321382,
+      "fit_seconds": 0.08936950000133947,
+      "validation_pr_auc_ap": 0.27417891374770076,
+      "pr_auc_ap": 0.2573464098916586,
+      "roc_auc": 0.6416931970509383,
+      "precision": 0.21588447653429602,
+      "recall": 0.6674107142857143,
+      "f1": 0.3262411347517731,
+      "confusion": [
+        [
+          1152,
+          1086
+        ],
+        [
+          149,
+          299
+        ]
+      ]
+    },
+    "random_forest": {
+      "threshold": 0.39973415673609214,
+      "fit_seconds": 0.5509716000015032,
+      "validation_pr_auc_ap": 0.2553366604868314,
+      "pr_auc_ap": 0.24612167611915975,
+      "roc_auc": 0.6416124090386826,
+      "precision": 0.2390194075587334,
+      "recall": 0.5223214285714286,
+      "f1": 0.32796075683251574,
+      "confusion": [
+        [
+          1493,
+          745
+        ],
+        [
+          214,
+          234
+        ]
+      ]
+    },
+    "xgboost": {
+      "threshold": 0.5040380358695984,
+      "fit_seconds": 0.16932549999910407,
+      "validation_pr_auc_ap": 0.2782524764934535,
+      "pr_auc_ap": 0.25495005650448066,
+      "roc_auc": 0.6491845397676498,
+      "precision": 0.24162257495590828,
+      "recall": 0.6116071428571429,
+      "f1": 0.3463969658659924,
+      "confusion": [
+        [
+          1378,
+          860
+        ],
+        [
+          174,
+          274
+        ]
+      ]
+    }
+  },
+  "test_rows": 2686,
+  "test_positives": 448,
+  "features": [
+    "age_of_driver",
+    "safty_rating",
+    "annual_income",
+    "address_change_ind",
+    "accident_site",
+    "past_num_of_claims",
+    "age_of_vehicle",
+    "vehicle_category",
+    "vehicle_price",
+    "vehicle_color",
+    "vehicle_weight"
+  ],
+  "permutation_ap_drop": {
+    "past_num_of_claims": 0.03375232278875637,
+    "accident_site": 0.022229983359561202,
+    "age_of_vehicle": 0.0077129150885226205,
+    "address_change_ind": 0.005526139737124049,
+    "age_of_driver": 0.003925891059604794,
+    "safty_rating": 0.002909035687309547,
+    "vehicle_weight": 0.0021000639915096236,
+    "vehicle_category": 0.0005701162842320223,
+    "annual_income": 0.0004808893598830938,
+    "vehicle_price": 0.00020795619908556273,
+    "vehicle_color": -0.0002605156228961125
+  },
+  "example_score": 0.8796523809432983,
+  "score_change_toward_training_typical": {
+    "past_num_of_claims": 0.18880325555801392,
+    "safty_rating": 0.024024784564971924,
+    "age_of_vehicle": 0.01147085428237915,
+    "annual_income": -0.010217547416687012,
+    "vehicle_price": 0.006850481033325195,
+    "accident_site": 0.004355788230895996
+  },
+  "review_rate": 0.4221891288160834,
+  "compatible_with_vericlaim": false,
+  "cache_key": "7a19421e32e2dbe31227f199cb56df14391e623ff7c3fda045dffb1b47b29883"
+}
