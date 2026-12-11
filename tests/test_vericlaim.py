@@ -1,5 +1,6 @@
 import copy
 import io
+import json
 from pathlib import Path
 
 import pymupdf
@@ -8,7 +9,6 @@ from PIL import Image, ImageDraw, ImageFont
 
 from vericlaim import arbiter, contract, documents, pipeline, vision
 from vericlaim.evidence import ROOT, validate_decision
-from vericlaim.preprocessing import read_json
 
 
 def sample(number="001"):
@@ -16,7 +16,8 @@ def sample(number="001"):
     return payload, pipeline.sample_files(payload, folder)
 
 
-@pytest.mark.parametrize("expected", read_json(ROOT / "data/synthetic-dataset/expected-results.json"))
+@pytest.mark.parametrize("expected", json.loads(
+    (ROOT / "data/synthetic-dataset/expected-results.json").read_text(encoding="utf-8")))
 def test_official_cases(expected):
     claim, attachments = sample(expected["claim_id"][-3:])
     report = pipeline.process_claim(claim, attachments)
@@ -230,7 +231,6 @@ def test_amount_parser_flags_competing_totals():
 
 
 def test_streamlit_upload_clears_stale_report_and_assesses_json():
-    import json
     from streamlit.testing.v1 import AppTest
 
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
@@ -263,14 +263,11 @@ def test_reassessment_preserves_reviewer_note():
 
 
 def test_real_photo_scanned_pdf_review_and_downloads(monkeypatch):
-    import json
     import os
     import shutil
 
     from streamlit.runtime.memory_media_file_storage import MemoryMediaFileStorage
     from streamlit.testing.v1 import AppTest
-    from vericlaim.final_claim_evaluation import SCENARIOS, case_input
-
     if not vision.default_checkpoint().is_file():
         pytest.skip("The local damage checkpoint is required for actual photo inference")
     if not any((ROOT / "data/cardd/CarDD_COCO/val2017").glob("*.jpg")):
@@ -278,7 +275,9 @@ def test_real_photo_scanned_pdf_review_and_downloads(monkeypatch):
     if not (os.getenv("TESSERACT_CMD") or shutil.which("tesseract")
             or Path("C:/Program Files/Tesseract-OCR/tesseract.exe").is_file()):
         pytest.skip("Tesseract is required for the scanned PDF integration test")
-    case = next(item for item in read_json(SCENARIOS) if item["id"] == "FIELD-02")
+    from vericlaim.final_claim_evaluation import SCENARIOS, case_input
+
+    case = next(item for item in json.loads(SCENARIOS.read_text(encoding="utf-8")) if item["id"] == "FIELD-02")
     payload, attachments = case_input(case)
     captured = {}
     load_media = MemoryMediaFileStorage.load_and_get_id
