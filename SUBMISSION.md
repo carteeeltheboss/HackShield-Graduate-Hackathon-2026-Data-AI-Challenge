@@ -15,21 +15,21 @@
 
 ## Equipe et branche
 
-**VeriClaim · HANFAOUI Karim et KAFIF Imane**
+**Équipe `teamctb` · Projet VeriClaim · HANFAOUI Karim et KAFIF Imane**
 
-- [Branche publique `team-vericlaim`](https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/team-vericlaim)
+- [Branche publique `teamctb`](https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/teamctb)
 - [Poids et sommes de controle](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
-- [Comparaison avec le `main` central pour une PR inter-forks](https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/compare/main...carteeeltheboss:team-vericlaim?expand=1)
+- [Comparaison avec le `main` central pour une PR inter-forks](https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/compare/main...carteeeltheboss:teamctb?expand=1)
 - [Droits d'acces, licences et points ouverts](results/SUBMISSION_COMPLIANCE.md#clean-clone-and-publication)
 
-**Titre de PR proposé** `VeriClaim — soumission de l’équipe HANFAOUI Karim / KAFIF Imane`
+**Titre de PR proposé** `teamctb — soumission VeriClaim de HANFAOUI Karim et KAFIF Imane`
 
 **Résumé de PR proposé** Prototype de tri de sinistres avec analyse photo, OCR, clauses contractuelles, score de risque, preuves citables et revue humaine. Les quatre cas du kit sont reproduits et 11 scénarios indépendants complètent l’évaluation. Le présent fichier regroupe le lancement, les résultats, le coût et les liens vers le modèle et la présentation.
 
-Après attribution du rôle `Write`, la branche peut être publiée directement sur le dépôt central. Si l’organisateur attribue un numéro `team-NN`, utiliser ce nom comme branche de destination.
+Après attribution du rôle `Write`, la branche `teamctb` peut être publiée directement sur le dépôt central.
 
 ```powershell
-git push https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git team-vericlaim:team-vericlaim
+git push https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git teamctb:teamctb
 ```
 
 ## Format de demonstration

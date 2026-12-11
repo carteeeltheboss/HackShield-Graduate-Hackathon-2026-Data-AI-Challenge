@@ -12,7 +12,7 @@ tags:
 
 # VeriClaim | Vehicle Damage Segmentation
 
-**HANFAOUI Karim · KAFIF Imane**
+**Team `teamctb` · HANFAOUI Karim · KAFIF Imane**
 
 HackShield Graduate Hackathon 2026 · Data & AI Challenge
 
@@ -51,7 +51,7 @@ print(result.boxes)
 result.save(filename="vehicle-damage.jpg")
 ```
 
-For [the VeriClaim application](https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/team-vericlaim), download `deployed.pt` into `artifacts/vision/`. Tesseract uses its upstream language packs. Contract search and fraud triage run locally without additional model weights.
+For [the VeriClaim application](https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/teamctb), download `deployed.pt` into `artifacts/vision/`. Tesseract uses its upstream language packs. Contract search and fraud triage run locally without additional model weights.
 
 ## What the checkpoint predicts
 
@@ -71,4 +71,4 @@ Training resumed from an earlier YOLO11n-seg transfer run on a GeForce RTX 4070 
 
 Thin scratches and subtle dents are frequently missed. Reflections, cropping, illumination, and new camera viewpoints can affect predictions. VeriClaim uses a display threshold of 0.45 and requires visual agreement with the declared damage type at 0.70 or above before model evidence can support automatic approval. Contract, document, consistency, and citation checks still apply. Human review is the fallback for uncertain evidence.
 
-The VLM probe, external benchmarks, and incompatible tabular fraud experiments are separate research artifacts. The model repository contains the files required for damage inference. See [source and evaluation](https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/team-vericlaim), the [Ultralytics license](https://www.ultralytics.com/license), [VehiDE dataset listing](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection), and [CarDD dataset](https://cardd-ustc.github.io/).
+The VLM probe, external benchmarks, and incompatible tabular fraud experiments are separate research artifacts. The model repository contains the files required for damage inference. See [source and evaluation](https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/teamctb), the [Ultralytics license](https://www.ultralytics.com/license), [VehiDE dataset listing](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection), and [CarDD dataset](https://cardd-ustc.github.io/).

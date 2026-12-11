@@ -2,7 +2,7 @@
 
 **An evidence-backed triage desk for motor insurance claims.**
 
-**HANFAOUI Karim · KAFIF Imane** · HackShield Graduate Hackathon 2026
+**Team `teamctb` · HANFAOUI Karim · KAFIF Imane** · HackShield Graduate Hackathon 2026
 
 [![Model on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model%20weights-yellow)](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
 [![Beamer deck](https://img.shields.io/badge/Beamer-Technical%20deck-155b78)](latex/presentation.pdf)
