@@ -28,7 +28,7 @@ Three separate reviews examined the trust boundary, file upload and review flow,
 ## Submission
 
 - [GitHub source and demo](https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/team-vericlaim)
-- [Hugging Face checkpoints, card, and checksums](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation)
+- [Hugging Face checkpoints, card, and checksums](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
 - [Beamer PDF](../latex/presentation.pdf) · [Seven-minute speaking plan](../latex/RUN_OF_SHOW.md)
 - [Selection and per-class AP](final-model-selection.json) · [CarDD and development benchmark](final-vision-evaluation.json) · [Claim evaluation](final-claim-evaluation.json) · [VLM probe](final-vlm-probe.json)
 

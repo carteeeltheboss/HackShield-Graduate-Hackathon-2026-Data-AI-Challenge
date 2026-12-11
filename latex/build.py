@@ -37,7 +37,7 @@ preamble += (r"""
 \institute[EMSI]{\inst{1}HackShield Graduate Hackathon 2026\\Data \& AI Challenge}
 \date[2026]{2026}
 \newcommand{\GitHubURL}{https://github.com/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/team-vericlaim}
-\newcommand{\HuggingFaceURL}{https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation}
+\newcommand{\HuggingFaceURL}{https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge}
 \begin{document}
 \input{slides.tex}
 \end{document}

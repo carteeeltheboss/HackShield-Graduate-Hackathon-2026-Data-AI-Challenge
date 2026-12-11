@@ -29,11 +29,11 @@ The CarDD overlap covers scratch, dent, shattered glass, and broken lamp. VehiDE
 
 | File | Use |
 | --- | --- |
-| [`deployed.pt`](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation/resolve/main/deployed.pt) | Ultralytics inference and further fine-tuning |
-| [`deployed.torchscript`](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation/resolve/main/deployed.torchscript) | Verified TorchScript export at 416 × 416 |
-| [`model-selection.json`](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation/resolve/main/model-selection.json) | Checkpoint selection and per-class VehiDE results |
-| [`vision-evaluation.json`](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation/resolve/main/vision-evaluation.json) | CarDD transfer results, exact-duplicate audit, and failure breakdown |
-| [`SHA256SUMS.txt`](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation/resolve/main/SHA256SUMS.txt) | Download integrity |
+| [`deployed.pt`](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/resolve/main/deployed.pt) | Ultralytics inference and further fine-tuning |
+| [`deployed.torchscript`](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/resolve/main/deployed.torchscript) | Verified TorchScript export at 416 × 416 |
+| [`model-selection.json`](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/resolve/main/model-selection.json) | Checkpoint selection and per-class VehiDE results |
+| [`vision-evaluation.json`](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/resolve/main/vision-evaluation.json) | CarDD transfer results, exact-duplicate audit, and failure breakdown |
+| [`SHA256SUMS.txt`](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/resolve/main/SHA256SUMS.txt) | Download integrity |
 
 ## Quick inference
 
@@ -45,7 +45,7 @@ python -m pip install ultralytics==8.4.233 huggingface_hub
 from huggingface_hub import hf_hub_download
 from ultralytics import YOLO
 
-checkpoint = hf_hub_download("carteeeltheboss/vericlaim-damage-segmentation", "deployed.pt")
+checkpoint = hf_hub_download("carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge", "deployed.pt")
 result = YOLO(checkpoint).predict("vehicle.jpg", imgsz=416, conf=0.45)[0]
 print(result.boxes)
 result.save(filename="vehicle-damage.jpg")

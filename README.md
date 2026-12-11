@@ -4,7 +4,7 @@
 
 **HANFAOUI Karim · KAFIF Imane** · HackShield Graduate Hackathon 2026
 
-[![Model on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model%20weights-yellow)](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation)
+[![Model on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Model%20weights-yellow)](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge)
 [![Beamer deck](https://img.shields.io/badge/Beamer-Technical%20deck-155b78)](latex/presentation.pdf)
 [![Evaluation](https://img.shields.io/badge/Results-Final%20evaluation-176b68)](results/FINAL_DELIVERY.md)
 
@@ -27,11 +27,11 @@ py -3.12 -m pip install -r requirements.txt
 py -3.12 -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-For vehicle-photo inference, install Ultralytics and download the verified checkpoint from [Hugging Face](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation).
+For vehicle-photo inference, install Ultralytics and download the verified checkpoint from [Hugging Face](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge).
 
 ```powershell
 py -3.12 -m pip install ultralytics==8.4.233 huggingface_hub
-hf download carteeeltheboss/vericlaim-damage-segmentation deployed.pt --local-dir artifacts/vision
+hf download carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge deployed.pt --local-dir artifacts/vision
 ```
 
 Open [VeriClaim locally](http://127.0.0.1:8501). Select `CLM-SYN-001` and assess the claim to see the coverage, deductible, evidence and draft letter. Choose `CLM-SYN-002` to try the review queue. The base install runs all organizer fixtures using their supplied assets. For scanned PDFs or image documents, install Tesseract and put its executable on `PATH` or set `TESSERACT_CMD`. Set `VERICLAIM_OCR_LANG` to `eng+fra` for the bilingual dictionaries when both are installed. The OCR benchmark used `eng`.
@@ -91,7 +91,7 @@ py -3.12 -m pytest -q
 py -3.12 latex/build.py
 ```
 
-The CarDD transfer evaluation and real-photo integration test require the local research datasets. The scanned-document test requires Tesseract. Public notebooks retain aggregate outputs. Run their image cells locally to regenerate licensed dataset previews. Load operator-supplied model files only from a trusted release, and compare the published [checksums](https://huggingface.co/carteeeltheboss/vericlaim-damage-segmentation/resolve/main/SHA256SUMS.txt).
+The CarDD transfer evaluation and real-photo integration test require the local research datasets. The scanned-document test requires Tesseract. Public notebooks retain aggregate outputs. Run their image cells locally to regenerate licensed dataset previews. Load operator-supplied model files only from a trusted release, and compare the published [checksums](https://huggingface.co/carteeeltheboss/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/resolve/main/SHA256SUMS.txt).
 
 See the [evaluation report and demo plan](results/REPORT.md), [architecture](ARCHITECTURE.md#local-implementation) and [dataset notes](data/README.md). The selected fraud pipelines are saved in `artifacts/fraud/`; the application scores structured evidence because the training features are unavailable at claim intake. The organizer’s EvidenceStore schema remains authoritative. The [decision schema](contracts/decision.schema.json) adopts the organizer’s example fields and adds `clause_ids` so decision citations can all resolve to EvidenceStore IDs.
 
